@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 
 import { Suspense, useState, type FormEvent } from "react";
@@ -94,6 +95,7 @@ function LoginContent() {
           Pilih kota, cek modal resepmu, lalu lihat saran harga jual per porsi.
         </p>
 
+        <Link href="/demo" className="mt-4 block text-center brutal-btn bg-warning-yellow p-3 font-bold">Coba demo tanpa akun</Link>
         <form className="mt-6 space-y-4" onSubmit={submit}>
           <label className="block font-heading text-sm font-bold">
             Email

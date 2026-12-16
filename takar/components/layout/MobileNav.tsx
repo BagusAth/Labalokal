@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 const links = [
   ["Beranda", "/dashboard"],
+  ["Buku kas", "/dashboard/kas"],
   ["Menu", "/dashboard/menu"],
   ["Coba Harga", "/dashboard/simulator"],
   ["Setelan", "/dashboard/pengaturan"],

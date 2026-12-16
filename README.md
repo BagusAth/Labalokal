@@ -10,6 +10,10 @@ Geser komisi aplikasi (0–35%) untuk membandingkan harga jual langsung dan pesa
 
 | Fitur | Yang didapat pemilik warung | Halaman |
 |---|---|---|
+| **Demo tanpa akun** | Bandingkan harga di Semarang dan Bandung dengan satu resep contoh | `/demo` |
+| **Buku kas dan CatatKas AI** | Isi penjualan atau pengeluaran, periksa draf AI bila tersedia, lalu konfirmasi pembayaran | `/dashboard/kas` |
+| **Ringkasan usaha** | Omzet, komisi, sisa setelah HPP, pengeluaran dan arus kas selama 30 hari | `/dashboard` |
+| **Etalase WhatsApp** | Terbitkan harga pilihan dan bagikan keranjang yang memeriksa harga sebelum membuat draf WhatsApp | `/dashboard/etalase` dan `/toko/[slug]` |
 | **Resep sekali masak** | Tulis "2 kg ayam jadi 8 porsi"; LabaLokal yang membagi per porsi | `/dashboard/menu/tambah` |
 | **Bahan apa saja** | Ketik bahan pasar atau bahan sendiri seperti saus sambal, termasuk kemasan grosir | `/dashboard/menu/tambah` |
 | **Bahan penyebab** | Rincian modal per bahan, sumber harganya, dan bahan yang menggerus untung | `/dashboard/menu/[id]` |
@@ -28,13 +32,12 @@ Bank Indonesia (PIHPS) ── cron 13:30 WIB ──▶ /api/cron/harian ──�
                                                                    harga · resep · riwayat · peringatan
 Pemilik warung ──▶ Next.js 16 di Vercel (region bom1) ────────────▶ (RLS: satu akun, satu warung)
                         │
-                        ├──▶ Gemini Flash — membaca foto nota
+                        ├──▶ Gemini Flash — membaca foto nota dan catatan transaksi
                         └──▶ Supabase Edge Function register-user — pendaftaran akun
 ```
 
 Modal, untung, bahan penyebab, dan peringatan dihitung oleh kode biasa di
-[`takar/lib/margin.ts`](takar/lib/margin.ts), bukan oleh AI. AI hanya membaca foto
-nota, dan hasilnya selalu diperiksa pemilik sebelum disimpan.
+[`takar/lib/margin.ts`](takar/lib/margin.ts), bukan oleh AI. AI membaca foto nota dan mengubah catatan transaksi menjadi draf. Pemilik memeriksa hasil sebelum menyimpan.
 
 | Lapisan | Pilihan |
 |---|---|
@@ -89,7 +92,7 @@ Buka <http://localhost:3000>. Pengguna yang belum masuk diarahkan ke `/login`.
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Isi dengan konfigurasi browser proyek Supabase kompetisi |
 | `DATABASE_URL` | Transaction pooler Supabase, port `6543` |
-| `GEMINI_API_KEY` | Membaca foto nota belanja |
+| `GEMINI_API_KEY` | Foto nota dan draf CatatKas |
 | `GEMINI_API_KEY_NEXT` | Opsional, hanya saat merotasi kunci |
 | `CRON_SECRET` | String acak minimal 16 karakter; dipakai Vercel Cron |
 | `TAKAR_DEMO_MODE`, `TAKAR_DEMO_BUSINESS_ID` | `true` hanya untuk presentasi lokal dengan data seed; produksi wajib `false` |
@@ -119,6 +122,7 @@ psql "$db_url" -X -v ON_ERROR_STOP=1 -1 -f db/supabase/06_timezone_jakarta.sql
 psql "$db_url" -X -v ON_ERROR_STOP=1 -1 -f db/supabase/07_bahan_warung.sql
 psql "$db_url" -X -v ON_ERROR_STOP=1 -1 -f db/supabase/08_bi_semarang_repair.sql
 psql "$db_url" -X -v ON_ERROR_STOP=1 -1 -f db/supabase/09_onboarding_panduan.sql
+psql "$db_url" -X -v ON_ERROR_STOP=1 -1 -f db/supabase/10_buku_kas_etalase.sql
 
 # Uji skema, zona waktu, constraint, privilege, view, dan isolasi antarwarung.
 psql "$db_url" -X -v ON_ERROR_STOP=1 -f db/supabase/05_verify.sql
@@ -134,7 +138,8 @@ Isi data awal dari folder `takar`:
 
 ```bash
 npx tsx scripts/seed-regions.ts   # 110 kota/kabupaten BI
-npx tsx scripts/seed.ts           # warung demo, menu, dan 90 hari harga BI Kota Semarang
+# Opsional untuk database demo, setelah akun khusus didaftarkan
+LABALOKAL_DEMO_EMAIL=demo@example.com npx tsx scripts/seed.ts
 ```
 
 ### Pendaftaran akun
@@ -160,7 +165,7 @@ Panduan lengkap ada di [takar/README.md](takar/README.md#deployment-vercel).
 ### Pengujian
 
 ```bash
-npm test            # 9 rangkaian uji: margin, tanggal, bahan, biaya, prioritas, ocr, bi, rupiah, onboarding
+npm test            # 10 rangkaian uji: margin, tanggal, bahan, biaya, prioritas, ocr, bi, rupiah, onboarding, kas
 npm run lint
 npm run build
 npm run db:check    # koneksi dan isi database; butuh DATABASE_URL
@@ -185,7 +190,7 @@ tahu angka pertama; dia tidak tahu yang kedua.
 | Sumber | Isi | Akses |
 |---|---|---|
 | [BI Hargapangan (PIHPS)](https://www.bi.go.id/hargapangan) | 21 varian komoditas, harian, pasar tradisional, 110 kota/kabupaten | Tanpa autentikasi |
-| Gemini Flash | Membaca foto nota belanja | API key |
+| Gemini Flash | Membaca foto nota dan draf CatatKas | API key |
 
 Acuan bawaan adalah Kota Semarang (provinsi `14`, kota `35` pada referensi BI). Sumber
 lain (SiHati Jateng, SP2KP, Bapanas) sudah dicek dan tidak dipakai; rinciannya serta

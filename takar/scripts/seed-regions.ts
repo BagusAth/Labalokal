@@ -1,11 +1,12 @@
 import { Client } from "pg";
 import * as fs from "fs";
 import * as path from "path";
+import { COMMODITIES } from "../lib/data/bi-commodities";
 import { BI_REGIONS } from "../lib/data/bi-regions";
 
 const envPath = path.resolve(__dirname, "../.env.local");
 let connectionString = process.env.DATABASE_URL;
-if (fs.existsSync(envPath)) {
+if (!connectionString && fs.existsSync(envPath)) {
   for (const line of fs.readFileSync(envPath, "utf-8").split("\n")) {
     const trimmed = line.trim();
     if (trimmed.startsWith("DATABASE_URL=")) {
@@ -30,14 +31,7 @@ async function run() {
     console.log("1. Memastikan kolom province_name ada di tabel regions...");
     await client.query("ALTER TABLE regions ADD COLUMN IF NOT EXISTS province_name text;");
 
-    console.log("2. Memperbarui Kota Semarang (id=1)...");
-    await client.query(`
-      UPDATE regions
-      SET province_name = 'Jawa Tengah', name = 'Kota Semarang', bi_province_id = 14, bi_regency_id = 35
-      WHERE id = 1;
-    `);
-
-    console.log(`3. Memasukkan ${BI_REGIONS.length} wilayah Bank Indonesia...`);
+    console.log(`2. Memasukkan ${BI_REGIONS.length} wilayah Bank Indonesia...`);
     let inserted = 0;
     for (const r of BI_REGIONS) {
       await client.query(
@@ -50,6 +44,11 @@ async function run() {
       inserted++;
     }
 
+    await client.query(
+      `insert into commodities(id,name,unit)
+       select id,name,unit from jsonb_to_recordset($1::jsonb) as c(id text,name text,unit text)
+       on conflict (id) do nothing`, [JSON.stringify(COMMODITIES)]
+    );
     const res = await client.query("SELECT count(*) as total, count(distinct province_name) as prov_count FROM regions;");
     console.log(`✅ Berhasil menyelaraskan ${inserted} wilayah: total ${res.rows[0].total} kota/kabupaten di ${res.rows[0].prov_count} provinsi.`);
   } finally {

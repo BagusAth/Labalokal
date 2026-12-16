@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { hitungHargaPesanAntar, KOMISI_MAKS } from "@/lib/calculations/harga-lokasi";
 import { formatRupiah } from "@/lib/formatRupiah";
 
-export function HargaPesanAntar({ modal, hargaLangsung }: { modal: number; hargaLangsung: number }) {
-  const [komisi, setKomisi] = useState(20);
+export function HargaPesanAntar({ modal, hargaLangsung, menuId, awal = 20 }: { modal: number; hargaLangsung: number; menuId?:string; awal?:number }) {
+  const [komisi, setKomisi] = useState(awal);
   const antar = hitungHargaPesanAntar(modal, komisi);
 
   return (
@@ -13,7 +14,7 @@ export function HargaPesanAntar({ modal, hargaLangsung }: { modal: number; harga
       <label className="block text-sm font-bold">
         Simulasi komisi aplikasi · {komisi}%
         <input
-          type="range"
+          type="range" name="komisi" form={menuId ? "pilih-wilayah" : undefined}
           min={0}
           max={KOMISI_MAKS}
           step={1}
@@ -36,6 +37,10 @@ export function HargaPesanAntar({ modal, hargaLangsung }: { modal: number; harga
           <dd className="text-xs">Potongan {formatRupiah(antar.potongan)} · Sisa per porsi {formatRupiah(antar.sisa)}</dd>
         </div>
       </dl>
+      {menuId && <div className="mt-3 flex flex-wrap gap-4 font-bold underline">
+        <Link href={`/dashboard/kas?menu=${menuId}&harga=${hargaLangsung}`}>Catat jual langsung</Link>
+        <Link href={`/dashboard/kas?menu=${menuId}&harga=${antar.hargaJual}&komisi=${komisi}&kanal=antar`}>Catat jual pesan-antar</Link>
+      </div>}
     </div>
   );
 }

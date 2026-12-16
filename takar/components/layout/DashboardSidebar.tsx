@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 
 const links = [
   ["Beranda", "/dashboard"],
+  ["Buku kas", "/dashboard/kas"],
+  ["Etalase", "/dashboard/etalase"],
   ["Daftar Menu", "/dashboard/menu"],
   ["Tambah Menu", "/dashboard/menu/tambah"],
   ["Catat Nota Belanja", "/dashboard/belanja"],
@@ -46,7 +48,7 @@ export function DashboardSidebar({
   const pathname = usePathname();
 
   return (
-    <aside className="hidden md:flex w-64 lg:w-72 shrink-0 flex-col justify-between border-r-[3px] border-ink bg-cream p-5 sticky top-0 h-screen">
+    <aside className="hidden md:flex w-64 lg:w-72 shrink-0 flex-col justify-between border-r-[3px] border-ink bg-cream p-5 sticky top-0 h-screen overflow-y-auto">
       <div>
         <Link
           href="/dashboard"

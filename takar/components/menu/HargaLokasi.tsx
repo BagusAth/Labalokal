@@ -13,10 +13,11 @@ interface Wilayah {
   bi_regency_id: number;
 }
 
-export async function HargaLokasi({ menu, regionId, pilihan }: {
+export async function HargaLokasi({ menu, regionId, pilihan, komisi }: {
   menu: DbMenuDetail;
   regionId: number;
   pilihan?: string;
+  komisi?: number;
 }) {
   const { rows: wilayah } = await queryAppDb<Wilayah>(
     "select id, name, bi_province_id, bi_regency_id from regions where level = 'regency' order by name",
@@ -66,7 +67,8 @@ export async function HargaLokasi({ menu, regionId, pilihan }: {
     <section id="harga-lokal" aria-labelledby="judul-harga-lokal" className="scroll-mt-20 bg-white p-5 brutal-card sm:p-7">
       <h2 id="judul-harga-lokal" className="font-heading text-2xl font-extrabold">Harga jual per kota</h2>
       <p className="mt-1 text-sm text-ink/75">Berapa harga {menu.name} untuk jual langsung dan pesan-antar di kota pilihanmu?</p>
-      <form action={`/dashboard/menu/${menu.id}#harga-lokal`} className="my-5 flex flex-wrap items-end gap-3">
+      <form id="pilih-wilayah" action={`/dashboard/menu/${menu.id}#harga-lokal`} className="my-5 flex flex-wrap items-end gap-3">
+        {hasil.modal === null && <input type="hidden" name="komisi" value={komisi ?? 20}/>}
         <label className="min-w-0 flex-1 font-heading text-sm font-bold">
           Kota atau kabupaten
           <select key={kota.id} defaultValue={kota.id} name="wilayah" className="mt-1 block w-full bg-cream p-3 brutal-border-2">
@@ -79,7 +81,7 @@ export async function HargaLokasi({ menu, regionId, pilihan }: {
         <h3 className="font-heading font-bold">Saran untuk {kota.name}</h3>
         {hasil.hargaJual !== null && hasil.modal !== null ? (
           <>
-            <HargaPesanAntar modal={hasil.modal} hargaLangsung={hasil.hargaJual} />
+            <HargaPesanAntar menuId={menu.id} awal={komisi} modal={hasil.modal} hargaLangsung={hasil.hargaJual} />
             <p className="text-sm">Modal {formatRupiah(hasil.modal)} per porsi, target sisa setelah modal dan komisi minimal {hasil.targetPersen}% dari harga jual. Harga dibulatkan ke atas per Rp 500.</p>
             <p className="mt-2 text-xs">PIHPS · {hasil.jumlahPasar} bahan pasar · pengamatan tertua {tanggalIndonesia(hasil.tanggalTerlama)}.</p>
           </>

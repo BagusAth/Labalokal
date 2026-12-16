@@ -35,8 +35,8 @@ Jalankan dari folder `takar`:
 | `npm run build` | Production build dan pemeriksaan TypeScript |
 | `npm run start` | Menjalankan hasil production build |
 | `npm run lint` | Pemeriksaan ESLint |
-| `npm test` | Seluruh uji unit (9 rangkaian) |
-| `npm run test:<nama>` | Satu rangkaian: `margin`, `time`, `bahan`, `biaya`, `prioritas`, `ocr`, `bi`, `rupiah`, `onboarding` |
+| `npm test` | Seluruh uji unit (10 rangkaian) |
+| `npm run test:<nama>` | Satu rangkaian: `margin`, `time`, `bahan`, `biaya`, `prioritas`, `ocr`, `bi`, `rupiah`, `onboarding`, `kas` |
 | `npm run db:check` | Koneksi, jumlah baris, dan contoh data Supabase |
 | `npm run demo:bahan` | Memindahkan biaya lama warung demo menjadi bahan; uji coba bawaan, tambahkan `-- --terapkan` untuk menyimpan |
 | `npx tsx scripts/seed-regions.ts` | Mengisi 110 kota/kabupaten BI ke tabel `regions` |
@@ -46,6 +46,9 @@ Jalankan dari folder `takar`:
 
 | Rute | Isi |
 | --- | --- |
+| `/demo` | Demo perbandingan harga tanpa akun dengan data contoh |
+| `/dashboard/kas` | Catatan penjualan, pengeluaran, dan draf CatatKas AI |
+| `/dashboard/etalase`, `/toko/[slug]` | Publikasi harga dan keranjang WhatsApp |
 | `/login` | Masuk dan daftar akun |
 | `/dashboard` | Ringkasan warung, kondisi menu, kotak peringatan |
 | `/dashboard/menu` | Daftar menu dengan filter sehat, tipis, rugi, diistirahatkan |

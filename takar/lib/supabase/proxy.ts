@@ -11,6 +11,14 @@ function isPublicPath(pathname: string): boolean {
 export async function updateSession(request: NextRequest) {
   if (isDemoMode()) return NextResponse.next({ request });
 
+  const path = request.nextUrl.pathname;
+  if (path === "/demo" || path.startsWith("/toko/")) return NextResponse.next({ request });
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+    if (isPublicPath(path)) return NextResponse.next({ request });
+    if (path.startsWith("/api/")) return NextResponse.json({error:"Autentikasi belum dikonfigurasi."},{status:503});
+    return NextResponse.redirect(new URL("/login",request.url));
+  }
+
   let response = NextResponse.next({ request });
   const { url, publishableKey } = getSupabaseConfig();
   const supabase = createServerClient(url, publishableKey, {

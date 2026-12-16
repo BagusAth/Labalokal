@@ -1,12 +1,13 @@
 import { Client } from "pg";
 import * as fs from "fs";
 import * as path from "path";
+import { COMMODITIES } from "../lib/data/bi-commodities";
 import { BI_REGIONS } from "../lib/data/bi-regions";
 
 // Load .env.local manually
 const envPath = path.resolve(__dirname, "../.env.local");
 let connectionString = process.env.DATABASE_URL;
-if (fs.existsSync(envPath)) {
+if (!connectionString && fs.existsSync(envPath)) {
   const content = fs.readFileSync(envPath, "utf-8");
   for (const line of content.split("\n")) {
     const trimmed = line.trim();
@@ -33,40 +34,6 @@ const CUSTOM_INGREDIENTS = [
 ] as const;
 const CUSTOM_PRICE = new Map<string, number>(CUSTOM_INGREDIENTS.map((item) => [item.id, item.price]));
 const CUSTOM_RUNTIME_ID = new Map<string, string>();
-
-const COMMODITIES = [
-  { id: "Beras", name: "Beras", unit: "kg" },
-  { id: "Beras Kualitas Bawah I", name: "Beras Kualitas Bawah I", unit: "kg" },
-  { id: "Beras Kualitas Bawah II", name: "Beras Kualitas Bawah II", unit: "kg" },
-  { id: "Beras Kualitas Medium I", name: "Beras Kualitas Medium I", unit: "kg" },
-  { id: "Beras Kualitas Medium II", name: "Beras Kualitas Medium II", unit: "kg" },
-  { id: "Beras Kualitas Super I", name: "Beras Kualitas Super I", unit: "kg" },
-  { id: "Beras Kualitas Super II", name: "Beras Kualitas Super II", unit: "kg" },
-  { id: "Daging Ayam", name: "Daging Ayam", unit: "kg" },
-  { id: "Daging Ayam Ras Segar", name: "Daging Ayam Ras Segar", unit: "kg" },
-  { id: "Daging Sapi", name: "Daging Sapi", unit: "kg" },
-  { id: "Daging Sapi Kualitas 1", name: "Daging Sapi Kualitas 1", unit: "kg" },
-  { id: "Daging Sapi Kualitas 2", name: "Daging Sapi Kualitas 2", unit: "kg" },
-  { id: "Telur Ayam", name: "Telur Ayam", unit: "kg" },
-  { id: "Telur Ayam Ras Segar", name: "Telur Ayam Ras Segar", unit: "kg" },
-  { id: "Bawang Merah", name: "Bawang Merah", unit: "kg" },
-  { id: "Bawang Merah Ukuran Sedang", name: "Bawang Merah Ukuran Sedang", unit: "kg" },
-  { id: "Bawang Putih", name: "Bawang Putih", unit: "kg" },
-  { id: "Bawang Putih Ukuran Sedang", name: "Bawang Putih Ukuran Sedang", unit: "kg" },
-  { id: "Cabai Merah", name: "Cabai Merah", unit: "kg" },
-  { id: "Cabai Merah Besar", name: "Cabai Merah Besar", unit: "kg" },
-  { id: "Cabai Merah Keriting", name: "Cabai Merah Keriting", unit: "kg" },
-  { id: "Cabai Rawit", name: "Cabai Rawit", unit: "kg" },
-  { id: "Cabai Rawit Hijau", name: "Cabai Rawit Hijau", unit: "kg" },
-  { id: "Cabai Rawit Merah", name: "Cabai Rawit Merah", unit: "kg" },
-  { id: "Minyak Goreng", name: "Minyak Goreng", unit: "kg" },
-  { id: "Minyak Goreng Curah", name: "Minyak Goreng Curah", unit: "kg" },
-  { id: "Minyak Goreng Kemasan Bermerk 1", name: "Minyak Goreng Kemasan Bermerk 1", unit: "kg" },
-  { id: "Minyak Goreng Kemasan Bermerk 2", name: "Minyak Goreng Kemasan Bermerk 2", unit: "kg" },
-  { id: "Gula Pasir", name: "Gula Pasir", unit: "kg" },
-  { id: "Gula Pasir Kualitas Premium", name: "Gula Pasir Kualitas Premium", unit: "kg" },
-  { id: "Gula Pasir Lokal", name: "Gula Pasir Lokal", unit: "kg" },
-];
 
 const MENUS = [
   {
@@ -176,11 +143,12 @@ async function seed() {
 
   console.log("[1] Menyiapkan Wilayah Kota Semarang & Bank Indonesia...");
   await client.query("ALTER TABLE regions ADD COLUMN IF NOT EXISTS province_name text;");
-  await client.query(`
-    INSERT INTO regions (id, bi_province_id, bi_regency_id, name, province_name, level)
-    VALUES (1, 14, 35, 'Kota Semarang', 'Jawa Tengah', 'regency')
-    ON CONFLICT (bi_province_id, bi_regency_id) DO UPDATE SET name = EXCLUDED.name, province_name = EXCLUDED.province_name;
+  const semarang = await client.query<{id:number}>(`
+    INSERT INTO regions (bi_province_id, bi_regency_id, name, province_name, level)
+    VALUES (14, 35, 'Kota Semarang', 'Jawa Tengah', 'regency')
+    ON CONFLICT (bi_province_id, bi_regency_id) DO UPDATE SET name = EXCLUDED.name, province_name = EXCLUDED.province_name returning id;
   `);
+  const region = semarang.rows[0].id;
   for (const r of BI_REGIONS) {
     await client.query(
       `INSERT INTO regions (bi_province_id, bi_regency_id, name, province_name, level)
@@ -201,18 +169,22 @@ async function seed() {
     );
   }
 
+  const existing = await client.query("select owner_id from businesses where id=$1",[BUSINESS_ID]);
+  const account = process.env.LABALOKAL_DEMO_EMAIL ? await client.query("select id from auth.users where lower(email)=lower($1)",[process.env.LABALOKAL_DEMO_EMAIL]) : null;
+  const owner = account ? account.rows[0]?.id : existing.rows[0]?.owner_id;
+  if (!owner || (existing.rows[0]?.owner_id && existing.rows[0].owner_id !== owner)) throw new Error("Gunakan LABALOKAL_DEMO_EMAIL dari akun pemilik demo yang terdaftar.");
   console.log("[3] Menyiapkan Warung Bu Sri...");
   await client.query(`
     INSERT INTO businesses (
-      id, name, region_id, packaging_mode, onboarding_step, onboarding_completed_at
+      id, owner_id, name, region_id, packaging_mode, onboarding_step, onboarding_completed_at
     )
-    VALUES ('${BUSINESS_ID}', 'Warung Bu Sri', 1, 'mixed', 5, now())
+    VALUES ($1,$2,'Warung Bu Sri',$3, 'mixed', 5, now())
     ON CONFLICT (id) DO UPDATE SET
       name = EXCLUDED.name,
       region_id = EXCLUDED.region_id,
       onboarding_step = 5,
       onboarding_completed_at = coalesce(businesses.onboarding_completed_at, now());
-  `);
+  `,[BUSINESS_ID,owner,region]);
 
   console.log("[3b] Menyiapkan bahan warung demo (nilai bertanda ASUMSI)...");
   const tanggalJakarta = new Intl.DateTimeFormat("en-CA", {
@@ -234,10 +206,10 @@ async function seed() {
     CUSTOM_RUNTIME_ID.set(item.id, bahanId);
     await client.query(
       `INSERT INTO prices (commodity_id, region_id, business_id, date, price, source)
-       VALUES ($1, 1, $2, $3, $4, 'seed_asumsi')
+       VALUES ($1, $5, $2, $3, $4, 'manual')
        ON CONFLICT (commodity_id, region_id, date, business_id) WHERE business_id IS NOT NULL
        DO UPDATE SET price = EXCLUDED.price, source = EXCLUDED.source`,
-      [bahanId, BUSINESS_ID, tanggalJakarta, item.price],
+      [bahanId, BUSINESS_ID, tanggalJakarta, item.price, region],
     );
   }
 
@@ -352,9 +324,9 @@ async function seed() {
     let pIdx = 1;
 
     for (const item of chunk) {
-      valueClauses.push(`($${pIdx}, 1, $${pIdx + 1}, $${pIdx + 2}, 'bi_hargapangan', false)`);
-      values.push(item.commodity, item.date, item.price);
-      pIdx += 3;
+      valueClauses.push(`($${pIdx}, $${pIdx+3}, $${pIdx + 1}, $${pIdx + 2}, 'bi_hargapangan', false)`);
+      values.push(item.commodity, item.date, item.price, region);
+      pIdx += 4;
     }
 
     const sql = `
@@ -371,16 +343,16 @@ async function seed() {
   console.log("[6] Menghitung & Menyimpan Snapshot Margin 30 Hari Terakhir...");
   const dateRes = await client.query(`
     SELECT DISTINCT date::text as date FROM prices
-    WHERE region_id = 1 AND business_id IS NULL ORDER BY date DESC LIMIT 30;
-  `);
+    WHERE region_id = $1 AND business_id IS NULL ORDER BY date DESC LIMIT 30;
+  `, [region]);
   const dates = dateRes.rows.map((r) => String(r.date));
 
   for (const targetDate of dates) {
     // Ambil harga pada targetDate
     const pRes = await client.query(`
       SELECT commodity_id, price FROM prices
-      WHERE region_id = 1 AND business_id IS NULL AND date = $1
-    `, [targetDate]);
+      WHERE region_id = $2 AND business_id IS NULL AND date = $1
+    `, [targetDate,region]);
     const priceMap = new Map<string, number>();
     for (const row of pRes.rows) {
       priceMap.set(row.commodity_id, parseFloat(row.price));

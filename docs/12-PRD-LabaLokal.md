@@ -2,7 +2,7 @@
 
 **Keputusan harga dan pencatatan penjualan untuk warung kuliner**
 
-Versi 1.0 untuk perencanaan tim dua orang · 16 Desember 2026
+Versi 1.1 untuk implementasi dan pengujian tim dua orang · 16 Desember 2026
 
 LabaLokal membantu pemilik warung menjawab satu pertanyaan sebelum menetapkan harga: jika satu resep dijual langsung dan lewat aplikasi di kota yang sama, berapa harga per porsi agar biaya bahan dan komisi tertutup? Pemilik dapat membandingkan kota dengan resep dan tarif komisi yang sama. Setelah harga ditetapkan, transaksi yang dicatat menjadi dasar untuk memeriksa hasil penjualan sebenarnya.
 
@@ -16,7 +16,7 @@ LabaLokal membantu pemilik warung menjawab satu pertanyaan sebelum menetapkan ha
 | P1 · Pencatatan penjualan | Pemilik mencatat penjualan dan pengeluaran secara manual, lalu melihat omzet, komisi, dan arus kas. Input bahasa sehari-hari lewat CatatKas AI menyusul setelah alur manual stabil. |
 | P2 · Etalase | Pemilik menerbitkan menu pilihan. Pembeli menyusun pesanan dan membukanya di WhatsApp. Pemilik mengonfirmasi penjualan ketika pesanan diterima. |
 
-**Keputusan untuk tim:** selesaikan P0 sampai lolos uji pada deployment bersama sebelum memulai P1. Persona dan target waktu pakai di bawah adalah hipotesis yang akan diuji. Estimasi pengerjaan merupakan usulan untuk dua orang, dengan tanggal kompetisi dan kapasitas aktual masih perlu disepakati.
+**Status implementasi.** Demo tanpa akun, buku kas, ringkasan 30 hari, draf CatatKas, dan etalase tersedia di aplikasi. Uji browser lokal mencakup perubahan komisi, kas, perubahan harga sebelum checkout, dan pencabutan menu publik. Supabase kompetisi sudah memiliki skema dan 110 wilayah. Orang A menyiapkan login dan Gemini di staging. Orang B mengulang uji dengan dua akun dan tautan etalase publik.
 
 ## 1 Pengguna dan alur utama
 
@@ -92,16 +92,16 @@ Jika satu bahan wajib tidak memiliki harga valid, tahan kedua saran dan sebutkan
 
 ## 5 Data dan kontrak antarpengembang
 
-Gunakan satu aplikasi Next.js di folder takar, satu identitas warung di Supabase, dan mesin harga yang sudah ada. Klien menerima hasil yang sudah dibatasi ke warung aktif. Rute dan entitas di bawah yang berlabel **usulan** baru dibuat ketika tahapnya dimulai.
+Gunakan satu aplikasi Next.js di folder takar, satu identitas warung di Supabase, dan mesin harga yang sudah ada. Klien menerima hasil yang sudah dibatasi ke warung aktif. Demo publik di /demo memakai contoh tetap dan dapat dibuka tanpa akun.
 
 | Antarmuka | Tanggung jawab dan aturan |
 |---|---|
 | Resep dan biaya · tersedia | menu_items, recipe_items dan fixed_costs menyimpan resep. POST /api/menus membuat menu. GET dan PUT /api/menus/[id] membaca dan mengubah menu milik pemilik aktif. |
 | Harga wilayah · tersedia | regions memetakan ID internal ke kode provinsi/kabupaten PIHPS. prices memisahkan observasi pasar dan harga belanja warung. Gunakan kode sumber untuk seed dan ID internal untuk relasi database. |
-| Detail → simulator · usulan P0 | Tautan membawa menuId dan price. Saat pengguna datang dari tautan, pilih ID itu dan pertahankan harga awal. Saat pengguna memilih menu lain secara eksplisit, gunakan harga jual menu yang baru dipilih. ID yang tidak tersedia memberi pesan dan pilihan menu yang sah. |
-| Kota dan kanal · penyesuaian P0 | Menu, wilayah, dan komisi menjadi masukan simulasi. Menukar wilayah mempertahankan tarif. Kontrak hasil tersedia memuat HPP, harga langsung, harga pesan-antar, potongan, sisa, dan tanggal sumber. Hasil belum lengkap memuat nama bahan yang kurang. |
-| Buku kas · usulan P1 | POST /api/transactions menerima tipe, tanggal, baris penjualan atau pengeluaran, dan kunci permintaan unik. Server memvalidasi, menghitung ulang total, menyimpan snapshot dan mengembalikan ID. GET memakai periode dan warung aktif. Draf AI menggunakan kontrak yang sama. |
-| Etalase · usulan P2 | Pemilik mengelola publikasi. /toko/[slug] hanya membaca proyeksi data publik. Pencocokan harga saat checkout memakai ID publik dan harga terbaru yang diterbitkan. |
+| Detail → simulator · tersedia | Tautan membawa menuId dan price. Saat pengguna datang dari tautan, pilih ID itu dan pertahankan harga awal. Saat pengguna memilih menu lain secara eksplisit, gunakan harga jual menu yang baru dipilih. ID yang tidak tersedia mengarahkan pengguna ke menu pertama. |
+| Kota dan kanal · tersedia | Menu, wilayah, dan komisi menjadi masukan simulasi. Menukar wilayah mempertahankan tarif. Kontrak hasil tersedia memuat HPP, harga langsung, harga pesan-antar, potongan, sisa, dan tanggal sumber. Hasil belum lengkap memuat nama bahan yang kurang. |
+| Buku kas · tersedia | Di /dashboard/kas, saveEntry menerima transaksi dan kunci unik. Server membaca HPP resep warung, menyimpan snapshot dalam cash_entries, dan memuat periode 30 hari. CatatKas menghasilkan draf yang memakai formulir yang sama. |
+| Etalase · tersedia | Pemilik mengelola publikasi. /toko/[slug] hanya membaca proyeksi data publik. Pencocokan harga saat checkout memakai ID publik dan harga terbaru yang diterbitkan. |
 
 **Handoff P0:** Orang A memberikan dua kota, dua menu, satu resep dengan harga hilang, dan hasil fixture bagian 3. Orang B menggunakan fixture yang sama untuk mengerjakan antarmuka saat staging disiapkan. Saat integrasi, kedua orang menyamakan tipe data, satuan, sumber tanggal dan status kosong. Kredensial lokal dan staging diisi lewat environment masing-masing.
 

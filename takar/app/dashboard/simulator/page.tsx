@@ -25,6 +25,8 @@ interface IngredientResponse {
 
 function SimulatorContent() {
   const searchParams = useSearchParams();
+  const requestedMenu = searchParams.get("menuId");
+  const requestedPrice = Number(searchParams.get("price"));
   const initialPrice = Number(searchParams.get("price")) || 18000;
 
   const [menus, setMenus] = useState<MenuItemOption[]>([]);
@@ -52,7 +54,7 @@ function SimulatorContent() {
         if (data.status === "ok" && data.menus) {
           setMenus(data.menus);
           if (data.menus.length > 0) {
-            setSelectedMenuId(data.menus[0].id);
+            setSelectedMenuId(data.menus.find((menu: MenuItemOption) => menu.id === requestedMenu)?.id ?? data.menus[0].id);
           } else {
             setLoadingMenu(false);
           }
@@ -62,14 +64,16 @@ function SimulatorContent() {
         setErrorMessage(error instanceof Error ? error.message : "Daftar menu belum dapat dimuat. Coba segarkan halaman.");
         setLoadingMenu(false);
       });
-  }, []);
+  }, [requestedMenu]);
 
   // 2. Ambil komposisi resep menu yang dipilih dari database
   useEffect(() => {
     if (!selectedMenuId) return;
+    let current = true;
     fetch(`/api/menus/${selectedMenuId}`)
       .then((r) => r.json())
       .then((data) => {
+        if (!current) return;
         if (data.status === "ok" && data.ingredients) {
           const ingredients = data.ingredients as IngredientResponse[];
           const mainIngs = ingredients.filter(
@@ -84,6 +88,7 @@ function SimulatorContent() {
               unit: first.unit || "kg",
             });
           }
+          else setIng1({name:"Bahan pertama belum ada",basePrice:0,portionQty:0,unit:"kg"});
           if (mainIngs.length > 1) {
             const second = mainIngs[1];
             setIng2({
@@ -102,16 +107,17 @@ function SimulatorContent() {
           setOtherCost(Math.max(0, Number(data.menu?.modal || 0) - simulatedIngredientCost));
 
           if (data.menu?.sellPrice) {
-            setJual(data.menu.sellPrice);
+            setJual(requestedMenu === selectedMenuId && requestedPrice > 0 ? requestedPrice : data.menu.sellPrice);
           }
           setErrorMessage(null);
         } else {
           setErrorMessage(data.error || "Rincian menu belum dapat dimuat.");
         }
       })
-      .catch(() => setErrorMessage("Rincian menu belum dapat dimuat. Coba lagi."))
-      .finally(() => setLoadingMenu(false));
-  }, [selectedMenuId]);
+      .catch(() => current && setErrorMessage("Rincian menu belum dapat dimuat. Coba lagi."))
+      .finally(() => current && setLoadingMenu(false));
+    return () => { current = false; };
+  }, [selectedMenuId, requestedMenu, requestedPrice]);
 
   // Kalkulasi Simulasi
   const simulation = simulatePrice({

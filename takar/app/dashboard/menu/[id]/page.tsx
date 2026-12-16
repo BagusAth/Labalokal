@@ -14,7 +14,7 @@ export default async function MenuDetailPage({
   params, searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ wilayah?: string | string[] }>;
+  searchParams: Promise<{ wilayah?: string | string[]; komisi?:string }>;
 }) {
   const { id } = await params;
   const [menu, profile, query] = await Promise.all([getDbMenuDetail(id), getDbBusinessProfile(), searchParams]);
@@ -124,7 +124,7 @@ export default async function MenuDetailPage({
       </section>
 
       <Suspense fallback={<p role="status">Mengambil harga bahan per kota…</p>}>
-        <HargaLokasi menu={menu} regionId={profile.region_id} pilihan={typeof query.wilayah === "string" ? query.wilayah : undefined} />
+        <HargaLokasi komisi={query.komisi && /^([0-9]|[12][0-9]|3[0-5])$/.test(query.komisi) ? Number(query.komisi) : 20} menu={menu} regionId={profile.region_id} pilihan={typeof query.wilayah === "string" ? query.wilayah : undefined} />
       </Suspense>
 
       {/* Driver Investigation Section (BR-04) */}
@@ -200,7 +200,7 @@ export default async function MenuDetailPage({
             </p>
           </div>
           <Link
-            href={`/dashboard/simulator?price=${sellPrice}`}
+            href={`/dashboard/simulator?menuId=${id}&price=${sellPrice}`}
             className="brutal-btn whitespace-nowrap bg-bright-green px-4 py-2 text-xs font-heading font-extrabold text-ink"
           >
             Coba Perubahan Harga
