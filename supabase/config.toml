@@ -1,0 +1,4 @@
+project_id = "labalokal"
+
+[functions.register-user]
+verify_jwt = false
