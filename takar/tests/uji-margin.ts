@@ -1,4 +1,4 @@
-import { hitungHargaLokasi } from "../lib/calculations/harga-lokasi";
+import { hitungHargaLokasi, hitungHargaPesanAntar } from "../lib/calculations/harga-lokasi";
 import { hitungHpp, hitungMargin, kesehatan, cariPendorong, cariPembanding,
          nilaiKeparahan, batasiAlert, saranHarga, type BahanResep } from "../lib/margin.ts";
 
@@ -89,6 +89,12 @@ cek("Resep sama di Bandung", hitungHargaLokasi(resepLokal, bandung, 500).hargaJu
 cek("Harga daerah asal tidak menggantikan data pasar yang kosong", hitungHargaLokasi(resepLokal, new Map(), 500).kurang, ["Ayam"]);
 cek("Resep tanpa data lokal belum mendapat saran", hitungHargaLokasi([resepLokal[1]], bandung, 500).hargaJual, null);
 cek("Biaya pribadi yang hilang menghentikan estimasi", hitungHargaLokasi([resepLokal[0], { ...resepLokal[1], hargaWarung: null }], bandung, 500).hargaJual, null);
+
+cek("Komisi nol sama dengan penjualan langsung", hitungHargaPesanAntar(9000, 0).hargaJual, 11000);
+cek("Komisi 20% tetap menyisakan target margin", hitungHargaPesanAntar(9000, 20),
+    { hargaJual: 14000, potongan: 2800, sisa: 2200 });
+cek("Harga pesan-antar saat komisi 35%", hitungHargaPesanAntar(9000, 35).hargaJual, 18000);
+cek("Modal pecahan tidak dibulatkan sebelum menentukan harga", hitungHargaPesanAntar(9000.1, 35).hargaJual, 18500);
 
 console.log(`\n  ${lolos} lolos, ${gagal} gagal`);
 process.exit(gagal ? 1 : 0);

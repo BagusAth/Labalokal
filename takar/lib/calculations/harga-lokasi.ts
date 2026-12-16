@@ -37,8 +37,20 @@ export function hitungHargaLokasi(
     kurang,
     jumlahPasar: tanggal.length,
     tanggalTerlama: tanggal.sort()[0] ?? null,
-    modal: tersedia ? Math.round(modal) : null,
+    modal: tersedia ? modal : null,
     hargaJual: tersedia ? saranHarga(modal) : null,
     targetPersen: AMBANG.marginTargetMin * 100,
   };
+}
+
+export const KOMISI_MAKS = 35;
+
+export function hitungHargaPesanAntar(modal: number, persenKomisi: number) {
+  if (!Number.isFinite(persenKomisi) || persenKomisi < 0 || persenKomisi > KOMISI_MAKS) {
+    throw new RangeError("Komisi di luar rentang simulasi.");
+  }
+  // Margin dan komisi sama-sama dihitung dari harga yang dibayar pembeli.
+  const hargaJual = saranHarga(modal, AMBANG.marginTargetMin * 100 + persenKomisi);
+  const potongan = hargaJual * persenKomisi / 100;
+  return { hargaJual, potongan, sisa: hargaJual - potongan - modal };
 }

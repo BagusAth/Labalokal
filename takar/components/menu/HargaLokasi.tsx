@@ -1,3 +1,4 @@
+import { HargaPesanAntar } from "./HargaPesanAntar";
 import { queryAppDb } from "@/lib/auth/context";
 import { hitungHargaLokasi, type HargaWilayah } from "@/lib/calculations/harga-lokasi";
 import { formatRupiah } from "@/lib/formatRupiah";
@@ -64,7 +65,7 @@ export async function HargaLokasi({ menu, regionId, pilihan }: {
   return (
     <section id="harga-lokal" aria-labelledby="judul-harga-lokal" className="scroll-mt-20 bg-white p-5 brutal-card sm:p-7">
       <h2 id="judul-harga-lokal" className="font-heading text-2xl font-extrabold">Harga jual per kota</h2>
-      <p className="mt-1 text-sm text-ink/75">Berapa harga jual {menu.name} jika kamu belanja di kota lain?</p>
+      <p className="mt-1 text-sm text-ink/75">Berapa harga {menu.name} untuk jual langsung dan pesan-antar di kota pilihanmu?</p>
       <form action={`/dashboard/menu/${menu.id}#harga-lokal`} className="my-5 flex flex-wrap items-end gap-3">
         <label className="min-w-0 flex-1 font-heading text-sm font-bold">
           Kota atau kabupaten
@@ -78,8 +79,8 @@ export async function HargaLokasi({ menu, regionId, pilihan }: {
         <h3 className="font-heading font-bold">Saran untuk {kota.name}</h3>
         {hasil.hargaJual !== null && hasil.modal !== null ? (
           <>
-            <p className="my-1 font-mono text-3xl font-bold">{formatRupiah(hasil.hargaJual)} <span className="text-sm">/ porsi</span></p>
-            <p className="text-sm">Modal {formatRupiah(hasil.modal)} per porsi, target margin {hasil.targetPersen}%. Harga dibulatkan ke atas per Rp 500.</p>
+            <HargaPesanAntar modal={hasil.modal} hargaLangsung={hasil.hargaJual} />
+            <p className="text-sm">Modal {formatRupiah(hasil.modal)} per porsi, target sisa setelah modal dan komisi minimal {hasil.targetPersen}% dari harga jual. Harga dibulatkan ke atas per Rp 500.</p>
             <p className="mt-2 text-xs">PIHPS · {hasil.jumlahPasar} bahan pasar · pengamatan tertua {tanggalIndonesia(hasil.tanggalTerlama)}.</p>
           </>
         ) : (

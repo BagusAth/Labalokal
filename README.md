@@ -2,7 +2,7 @@
 
 Berapa harga jual satu porsi jika warungmu belanja di kota lain? Di **Daftar Menu → pilih menu → Harga jual per kota**, pilih kota untuk menghitung modal resepmu memakai harga bahan PIHPS setempat. Bahan pribadi dan biaya tambahan mengikuti catatan warung.
 
-Saran harga menargetkan margin 15% dan dibulatkan ke atas per Rp 500. Jika harga bahan pasar dalam 14 hari terakhir belum lengkap, aplikasi menunjukkan bahan yang masih perlu data. Menekan **Hitung harga** juga memeriksa PIHPS bila data lokal belum lengkap.
+Geser komisi aplikasi (0–35%) untuk membandingkan harga jual langsung dan pesan-antar serta melihat sisa per porsi setelah komisi. Saran harga menargetkan margin 15% dan dibulatkan ke atas per Rp 500. Jika harga bahan pasar dalam 14 hari terakhir belum lengkap, aplikasi menunjukkan bahan yang masih perlu data. Menekan **Hitung harga** juga memeriksa PIHPS bila data lokal belum lengkap.
 
 ## Fitur
 
