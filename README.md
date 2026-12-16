@@ -4,6 +4,8 @@ Berapa harga jual satu porsi jika warungmu belanja di kota lain? Di **Daftar Men
 
 Geser komisi aplikasi (0–35%) untuk membandingkan harga jual langsung dan pesan-antar serta melihat sisa per porsi setelah komisi. Saran harga menargetkan margin 15% dan dibulatkan ke atas per Rp 500. Jika harga bahan pasar dalam 14 hari terakhir belum lengkap, aplikasi menunjukkan bahan yang masih perlu data. Menekan **Hitung harga** juga memeriksa PIHPS bila data lokal belum lengkap.
 
+**Dokumen tim:** [PRD gabungan dan pembagian kerja dua orang](docs/12-PRD-LabaLokal.md) · [Unduh versi Word](docs/12-PRD-LabaLokal.docx)
+
 ## Fitur
 
 | Fitur | Yang didapat pemilik warung | Halaman |
