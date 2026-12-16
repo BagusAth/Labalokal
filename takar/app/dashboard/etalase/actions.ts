@@ -9,11 +9,19 @@ export async function publishStore(previous: string, form: FormData) {
   const slug = String(form.get("slug") ?? "")
     .toLowerCase()
     .trim();
-  const phone = String(form.get("phone") ?? "")
-    .replace(/[ +()-]/g, "")
-    .replace(/^0/, "62");
-  if (!validSlug.test(slug) || !/^[1-9][0-9]{7,14}$/.test(phone))
-    return "Periksa alamat etalase dan nomor WhatsApp.";
+  const inputPhone = String(form.get("phone") ?? "")
+    .trim()
+    .replace(/[\s().-]/g, "");
+  const phone = inputPhone.startsWith("00")
+    ? inputPhone.slice(2)
+    : inputPhone.replace(/^0/, "62").replace(/^\+/, "");
+  if (!validSlug.test(slug))
+    return "Alamat etalase perlu 3–60 karakter berupa huruf kecil, angka, atau tanda hubung.";
+  if (
+    !/^[1-9][0-9]{7,14}$/.test(phone) ||
+    !/^(?:\+|00)?[0-9]+$/.test(inputPhone)
+  )
+    return "Masukkan nomor WhatsApp aktif dengan awalan 08 atau kode negara.";
   const selected = new Set(form.getAll("menu").map(String));
   try {
     await withAppTransaction(async (query) => {

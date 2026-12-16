@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useActionState } from "react";
+import { startTransition, useActionState } from "react";
 import { publishStore } from "./actions";
 
 export function StoreForm({
@@ -13,7 +13,14 @@ export function StoreForm({
   const [message, action, pending] = useActionState(publishStore, "");
   return (
     <>
-      <form action={action} className="mt-4 grid max-w-lg gap-4">
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          const form = new FormData(event.currentTarget);
+          startTransition(() => action(form));
+        }}
+        className="mt-4 grid max-w-lg gap-4"
+      >
         <label>
           Alamat etalase (/toko/…)
           <input
@@ -31,6 +38,8 @@ export function StoreForm({
             className="block w-full p-2 brutal-border-2"
             name="phone"
             type="tel"
+            autoComplete="tel"
+            placeholder="08… atau +62…"
             required
             defaultValue={profile.store_phone ?? ""}
           />
@@ -71,9 +80,22 @@ export function StoreForm({
         <p role="status">{message}</p>
       </form>
       {profile.store_slug && (
-        <Link className="underline" href={"/toko/" + profile.store_slug}>
-          Lihat etalase publik
-        </Link>
+        <div className="mt-4 space-y-2">
+          <Link
+            className="block underline"
+            href={"/toko/" + profile.store_slug}
+          >
+            Lihat etalase publik
+          </Link>
+          {profile.store_phone && (
+            <a
+              className="block underline"
+              href={"https://wa.me/" + profile.store_phone}
+            >
+              Coba nomor WhatsApp +{profile.store_phone}
+            </a>
+          )}
+        </div>
       )}
     </>
   );

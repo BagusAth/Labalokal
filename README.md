@@ -25,6 +25,13 @@ Geser komisi aplikasi (0–35%) untuk membandingkan harga jual langsung dan pesa
 | **Panduan awal** | Tur 4 langkah untuk warung baru | dashboard |
 | **Kota acuan harga** | Pilih kota yang harga pasarnya dipakai | `/dashboard/pengaturan` |
 
+## Menerima pesanan lewat WhatsApp
+
+1. Di **Etalase WhatsApp**, isi alamat etalase dan nomor WhatsApp aktif milik warung. Pilih menu, periksa harga publik, lalu tekan **Simpan etalase**.
+2. Tekan **Coba nomor WhatsApp** untuk memeriksa tujuan. Bagikan alamat dari **Lihat etalase publik** kepada pembeli.
+3. Pembeli memilih jumlah porsi lalu menekan **Buka WhatsApp**. LabaLokal memeriksa kembali nomor, ketersediaan, dan harga. Jika ada perubahan, pembeli memeriksa pesanan sekali lagi.
+4. Pembeli menekan **Kirim** di WhatsApp. Setelah menerima pembayaran, pemilik mencatat penjualan di **Buku kas**.
+
 ## Cara kerja
 
 ```

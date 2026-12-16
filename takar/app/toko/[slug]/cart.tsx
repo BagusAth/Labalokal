@@ -12,13 +12,11 @@ export function Cart({ slug, initial }: { slug: string; initial: Store }) {
   const [store, setStore] = useState(initial);
   const [qty, setQty] = useState<Record<string, number>>({});
   const [message, setMessage] = useState("");
-  const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const selected = store.menus.filter((m) => qty[m.id] > 0);
   const total = selected.reduce((sum, m) => sum + m.price * qty[m.id], 0);
   async function checkout() {
     setBusy(true);
-    setUrl("");
     try {
       const latest = await refreshStore(slug);
       if (!latest) {
@@ -28,6 +26,7 @@ export function Cart({ slug, initial }: { slug: string; initial: Store }) {
       }
       setStore(latest);
       if (
+        latest.name !== store.name ||
         latest.phone !== store.phone ||
         selected.some(
           (old) =>
@@ -37,7 +36,15 @@ export function Cart({ slug, initial }: { slug: string; initial: Store }) {
             ),
         )
       ) {
-        setMessage("Etalase berubah. Periksa kembali isi dan total pesanan.");
+        const activeIds = new Set(latest.menus.map((menu) => menu.id));
+        setQty(
+          Object.fromEntries(
+            Object.entries(qty).filter(([id]) => activeIds.has(id)),
+          ),
+        );
+        setMessage(
+          "Etalase berubah. Periksa menu, total, dan nomor tujuan, lalu buka WhatsApp lagi.",
+        );
         return;
       }
       const lines = selected.map(
@@ -48,10 +55,9 @@ export function Cart({ slug, initial }: { slug: string; initial: Store }) {
         ...lines,
         "Total " + formatRupiah(total),
       ].join("\n");
-      setUrl(
+      window.location.assign(
         "https://wa.me/" + latest.phone + "?text=" + encodeURIComponent(text),
       );
-      setMessage("Draf siap. Kirim pesanan melalui WhatsApp.");
     } catch {
       setMessage("Harga terbaru belum dapat diperiksa. Coba lagi.");
     } finally {
@@ -85,26 +91,26 @@ export function Cart({ slug, initial }: { slug: string; initial: Store }) {
                   Math.max(0, Math.floor(Number(e.target.value) || 0)),
                 ),
               });
-              setUrl("");
               setMessage("");
             }}
           />
         </label>
       ))}
       <p className="font-bold">Total {formatRupiah(total)}</p>
+      {store.menus.length > 0 && (
+        <p>
+          Tujuan WhatsApp <b>+{store.phone}</b>. Tekan Kirim di WhatsApp untuk
+          mengirim pesanan.
+        </p>
+      )}
       <button
         disabled={!total || busy}
         onClick={checkout}
         className="brutal-btn bg-warning-yellow p-3 disabled:opacity-50"
       >
-        Periksa pesanan
+        {busy ? "Memeriksa pesanan…" : "Buka WhatsApp"}
       </button>
       <p role="status">{message}</p>
-      {url && (
-        <a className="block underline font-bold" href={url}>
-          Buka WhatsApp
-        </a>
-      )}
     </section>
   );
 }
