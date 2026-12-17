@@ -3,14 +3,14 @@ import type { Menu } from "@/types/menu";
 import { formatRupiah } from "@/lib/formatRupiah";
 import { statusClass, statusLabel } from "@/lib/utils";
 
-export function MenuCard({ menu }: { menu: Menu }) {
+export function MenuCard({ menu, heading: Heading = "h3" }: { menu: Menu; heading?: "h2" | "h3" }) {
   return (
     <Link
       href={`/dashboard/menu/${menu.id}`}
       prefetch={false}
-      className="block cursor-pointer bg-white p-5 brutal-card"
+      className="block min-w-0 cursor-pointer bg-white p-5 brutal-card"
     >
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex flex-wrap items-start justify-between gap-2">
         <span
           className={`px-2.5 py-0.5 text-xs font-heading font-extrabold brutal-border-2 ${statusClass(menu.status)}`}
         >
@@ -20,7 +20,7 @@ export function MenuCard({ menu }: { menu: Menu }) {
           Harga: {formatRupiah(menu.price)}
         </span>
       </div>
-      <h3 className="mt-2 font-heading text-xl font-extrabold">{menu.name}</h3>
+      <Heading className="mt-2 font-heading text-xl font-extrabold">{menu.name}</Heading>
 
       {/* FR-22 — penanda ketiga: panjang bar proporsional.
           Hilangkan seluruh warna dari layar, keadaan menu harus tetap terbaca
@@ -35,7 +35,7 @@ export function MenuCard({ menu }: { menu: Menu }) {
           style={{ width: `${Math.max(0, Math.min(100, menu.profitRate))}%` }}
         />
       </div>
-      <div className="mt-3 flex items-baseline justify-between bg-cream p-3 brutal-border-2">
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 bg-cream p-3 brutal-border-2">
         <div>
           <span className="font-mono text-[11px] uppercase text-ink/70">
             Untung per porsi:
@@ -71,7 +71,7 @@ export function MenuCard({ menu }: { menu: Menu }) {
             : "Perkiraan jumlah jual belum diisi"}
         </span>
       </div>
-      <p className="mt-2 font-mono text-[10px] leading-relaxed text-ink/55">
+      <p className="mt-2 font-mono text-xs leading-relaxed text-ink/70">
         Belum dikurangi sewa tempat, listrik bulanan, dan gaji pemilik.
       </p>
     </Link>

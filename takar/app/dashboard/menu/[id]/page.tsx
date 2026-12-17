@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { HargaLokasi } from "@/components/menu/HargaLokasi";
 import { getDbBusinessProfile, getDbMenuDetail } from "@/lib/services/menu-engine";
+import { statusClass } from "@/lib/utils";
 import { formatRupiah } from "@/lib/formatRupiah";
 import { MenuPriceActions } from "@/components/menu/MenuPriceActions";
 import { MenuAvailabilityAction } from "@/components/menu/MenuAvailabilityAction";
@@ -61,19 +62,11 @@ export default async function MenuDetailPage({
 
       {/* Main Header Card */}
       <section className="bg-white p-6 sm:p-8 brutal-card">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+        <div className="grid min-w-0 items-start gap-5 xl:grid-cols-2">
           <div>
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <span
-                className={`px-2.5 py-0.5 text-xs font-heading font-extrabold text-white brutal-border-2 ${
-                  status === "rugi"
-                    ? "bg-critical-red"
-                    : status === "tipis"
-                      ? "bg-warning-yellow text-ink"
-                      : status === "diistirahatkan"
-                        ? "bg-ink/20 text-ink"
-                        : "bg-bright-green text-ink"
-                }`}
+                className={`px-2.5 py-0.5 text-xs font-heading font-bold brutal-border-2 ${statusClass(status)}`}
               >
                 {status} ({profitRate.toLocaleString("id-ID")}%)
               </span>
@@ -85,12 +78,12 @@ export default async function MenuDetailPage({
               {menu.name}
             </h1>
           </div>
-          <div className="min-w-0 bg-cream p-5 brutal-border-2">
+          <div className="money-panel min-w-0 bg-cream p-5 brutal-border-2">
             <span className="block font-mono text-xs font-bold uppercase text-ink/70">
-              Sisa Setelah Modal Per Porsi:
+              Sisa setelah modal per porsi
             </span>
             <strong
-              className={`my-1 block font-mono text-4xl sm:text-5xl ${
+              className={`money-result font-mono ${
                 status === "rugi"
                   ? "text-critical-red"
                   : status === "tipis"
@@ -100,7 +93,7 @@ export default async function MenuDetailPage({
             >
               {formatRupiah(profit)}
             </strong>
-            <div className="flex justify-between border-t border-ink/20 pt-2 font-mono text-xs font-bold">
+            <div className="flex flex-wrap justify-between gap-2 border-t border-ink/20 pt-2 font-mono text-xs font-bold">
               <span>Harga Jual: {formatRupiah(sellPrice)}</span>
               <span>Modal: {formatRupiah(modal)}</span>
             </div>
@@ -207,7 +200,7 @@ export default async function MenuDetailPage({
             })}
           </div>
 
-          <div className="mt-4 flex justify-between border-t-2 border-ink pt-3 font-mono font-bold">
+          <div className="mt-4 flex flex-wrap justify-between gap-2 border-t-2 border-ink pt-3 font-mono font-bold">
             <span>TOTAL MODAL SEKARANG:</span>
             <span className="text-critical-red text-lg">
               {formatRupiah(modal)}
@@ -216,7 +209,7 @@ export default async function MenuDetailPage({
         </section>
 
         {/* Aside: Smart Recommendation & Price Action */}
-        <aside className="space-y-6 lg:col-span-5">
+        <aside aria-label="Harga jual menu" className="space-y-6 lg:col-span-5">
           <div className="cash-sheet">
             <h3 className="font-heading text-xl font-bold">
               {priceAdjustment > 0 ? "Saran harga jual" : "Harga jual saat ini"}

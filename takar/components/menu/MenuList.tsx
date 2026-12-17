@@ -38,6 +38,7 @@ export function MenuList({ menus }: MenuListProps) {
           <button
             type="button"
             key={filter.label}
+            aria-pressed={active === filter.status}
             onClick={() => setActive(filter.status)}
             className={`px-4 py-2 font-heading text-xs font-bold brutal-border-2 transition-all ${
               active === filter.status
@@ -49,9 +50,9 @@ export function MenuList({ menus }: MenuListProps) {
           </button>
         ))}
       </div>
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {visibleMenus.length ? (
-          visibleMenus.map((menu) => <MenuCard key={menu.id} menu={menu} />)
+          visibleMenus.map((menu) => <MenuCard heading="h2" key={menu.id} menu={menu} />)
         ) : (
           <div className="col-span-full bg-cream p-6 font-heading font-bold brutal-card">
             Belum ada menu dengan status ini.

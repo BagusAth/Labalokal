@@ -160,7 +160,7 @@ function SimulatorContent() {
               setSlider2Pct(0);
               setSelectedMenuId(event.target.value);
             }}
-            className="bg-cream font-heading font-extrabold text-sm p-2.5 brutal-border-2 max-w-md"
+            className="w-full min-w-0 max-w-md bg-cream p-2.5 font-heading text-sm font-bold brutal-border-2"
             disabled={menus.length === 0}
             aria-label="Pilih menu untuk dicoba"
           >
@@ -234,7 +234,7 @@ function SimulatorContent() {
             </div>
           </div>
 
-          <div className="space-y-6 bg-ink p-6 text-cream brutal-card lg:col-span-5">
+          <div className="money-panel min-w-0 space-y-6 bg-ink p-6 text-cream brutal-card lg:col-span-5">
             <div className="flex justify-between border-b border-white/20 pb-3 font-mono text-xs">
               <span>Hasil simulasi</span>
               <b
@@ -251,11 +251,11 @@ function SimulatorContent() {
             </div>
 
             <div>
-              <span className="font-mono text-xs text-cream/70">
+              <span className="block font-mono text-xs text-cream/80">
                 Sisa per porsi
               </span>
               <div
-                className={`font-mono text-5xl font-black ${
+                className={`money-result font-mono font-bold ${
                   healthy
                     ? "text-bright-green"
                     : loss
@@ -265,7 +265,7 @@ function SimulatorContent() {
               >
                 {formatRupiah(profit)}
               </div>
-              <span className="font-mono text-xs text-cream/70">
+              <span className="block font-mono text-xs text-cream/80">
                 {profitRate.toLocaleString("id-ID", {maximumFractionDigits: 1})}% dari harga jual
               </span>
             </div>

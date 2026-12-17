@@ -73,8 +73,8 @@ export function Cart({ slug, initial }: { slug: string; initial: Store }) {
     setMessage("");
   }
   return (
-    <div className="mt-6 grid items-start gap-5 md:grid-cols-[minmax(0,3fr)_minmax(260px,2fr)]">
-      <section className="brutal-card bg-white p-5 sm:p-6">
+    <div className="mt-6 grid grid-cols-1 items-start gap-5 md:grid-cols-[minmax(0,3fr)_minmax(260px,2fr)]">
+      <section className="brutal-card min-w-0 bg-white p-5 sm:p-6">
         <h2 className="font-heading text-xl font-bold">Pilih menu</h2>
         {!store.menus.length && (
           <p className="mt-3 text-sm text-ink/70">Belum ada menu tersedia.</p>
@@ -86,7 +86,7 @@ export function Cart({ slug, initial }: { slug: string; initial: Store }) {
               className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 py-4 last:border-b-0"
             >
               <div className="min-w-0">
-                <p className="break-words font-semibold">{m.name}</p>
+                <p className="font-semibold">{m.name}</p>
                 <p className="mt-1 text-sm tabular-nums text-ink/75">
                   {formatRupiah(m.price)}
                 </p>
@@ -124,12 +124,12 @@ export function Cart({ slug, initial }: { slug: string; initial: Store }) {
           ))}
         </ul>
       </section>
-      <section className="brutal-card bg-white p-5 sm:p-6">
+      <section className="brutal-card min-w-0 bg-white p-5 sm:p-6">
         <h2 className="font-heading text-xl font-bold">Pesananmu</h2>
         {selected.length ? (
           <ul className="my-4 space-y-2 text-sm">
             {selected.map((m) => (
-              <li key={m.id} className="flex justify-between gap-3">
+              <li key={m.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3">
                 <span>
                   {qty[m.id]} × {m.name}
                 </span>

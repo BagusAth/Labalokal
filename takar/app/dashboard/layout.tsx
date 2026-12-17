@@ -65,13 +65,16 @@ export default function DashboardLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="flex min-h-screen flex-col bg-cream pb-16 md:flex-row md:pb-0">
+    <div className="flex min-h-screen flex-col bg-cream pb-[calc(4rem+env(safe-area-inset-bottom))] md:flex-row md:pb-0">
+      <a href="#konten-warung" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:rounded focus:bg-white focus:p-3">
+        Langsung ke konten
+      </a>
       {/* Data navigasi tidak boleh menahan kerangka halaman utama. Tanpa
           boundary ini, loading.tsx baru terlihat sesudah kueri layout selesai. */}
       <Suspense fallback={<DashboardNavigationFallback />}>
         <DashboardNavigation />
       </Suspense>
-      <main className="mx-auto w-full min-w-0 max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
+      <main id="konten-warung" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
         <Suspense fallback={null}><TurInteraktif /></Suspense>
         {children}
       </main>

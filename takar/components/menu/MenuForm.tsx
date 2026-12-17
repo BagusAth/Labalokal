@@ -214,7 +214,7 @@ export function MenuForm({
 
       <form onSubmit={handleSubmit} className="relative space-y-6 bg-cream-surface p-6 sm:p-8 brutal-card">
         <div className="grid gap-4 sm:grid-cols-2">
-          <label data-tour="menu-name" className="font-heading text-sm font-bold">Nama menu<input required placeholder="Contoh: Soto Ayam Semarang" value={name} onChange={(event) => setName(event.target.value)} className="mt-1 w-full bg-white p-3 font-mono brutal-border-2 focus:bg-warning-yellow/10 focus:outline-none" /></label>
+          <label data-tour="menu-name" className="font-heading text-sm font-bold">Nama menu<input required placeholder="Contoh: Soto Ayam Semarang" value={name} onChange={(event) => setName(event.target.value)} className="mt-1 w-full bg-white p-3 font-mono brutal-border-2 focus:bg-warning-yellow/10" /></label>
           <label data-tour="menu-price" className="font-heading text-sm font-bold">
             Harga jual ke pembeli
             <RupiahInput
@@ -223,10 +223,10 @@ export function MenuForm({
               value={sellPrice}
               onValueChange={setSellPrice}
               wrapperClassName="mt-1"
-              className="bg-white p-3 font-mono brutal-border-2 focus:bg-warning-yellow/10 focus:outline-none"
+              className="bg-white p-3 font-mono brutal-border-2 focus:bg-warning-yellow/10"
             />
           </label>
-          <label data-tour="menu-yield" className="font-heading text-sm font-bold">Sekali masak jadi berapa porsi?<input required name="batchYield" type="number" inputMode="numeric" min="1" step="1" value={batchYield} onChange={(event) => setBatchYield(event.target.value === "" ? "" : Number(event.target.value))} className="mt-1 w-full bg-white p-3 font-mono brutal-border-2 focus:bg-warning-yellow/10 focus:outline-none" /></label>
+          <label data-tour="menu-yield" className="font-heading text-sm font-bold">Sekali masak jadi berapa porsi?<input required name="batchYield" type="number" inputMode="numeric" min="1" step="1" value={batchYield} onChange={(event) => setBatchYield(event.target.value === "" ? "" : Number(event.target.value))} className="mt-1 w-full bg-white p-3 font-mono brutal-border-2 focus:bg-warning-yellow/10" /></label>
           <label className="font-heading text-sm font-bold">
             Perkiraan porsi terjual per minggu (opsional)
             <input type="number" min="0" value={weeklyVolume}

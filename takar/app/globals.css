@@ -100,3 +100,26 @@ input[type="range"] {
   min-height: 32px;
   cursor: pointer;
 }
+
+main {
+  overflow-wrap: anywhere;
+}
+
+.money-result {
+  display: block;
+  margin-block: .5rem;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.75rem, 9cqi, 3rem);
+  line-height: 1.25;
+}
+
+.money-panel {
+  container-type: inline-size;
+}
+
+@media (max-width: 47.999rem) {
+  html {
+    scroll-padding-top: 5.5rem;
+    scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}

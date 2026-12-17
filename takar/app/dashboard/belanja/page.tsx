@@ -379,14 +379,14 @@ export default function BelanjaPage() {
                         <div className="flex-1 space-y-1">
                           {/* Nama Barang Asli di Nota */}
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs font-bold text-ink/50">
+                            <span className="font-mono text-xs font-bold text-ink/70">
                               #{index + 1}
                             </span>
                             <input
                               type="text"
                               value={item.nameRaw}
                               onChange={(e) => updateItem(item.id, "nameRaw", e.target.value)}
-                              className="font-heading font-bold text-base w-full border-b border-ink/30 focus:border-ink focus:outline-none bg-transparent"
+                              className="font-heading font-bold text-base w-full border-b border-ink/30 focus:border-ink bg-transparent"
                               aria-label="Nama barang"
                             />
                           </div>
