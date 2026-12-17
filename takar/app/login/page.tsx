@@ -85,17 +85,9 @@ function LoginContent() {
     <main className="flex min-h-screen items-center justify-center bg-cream p-4">
       <section className="w-full max-w-md bg-white p-6 brutal-card sm:p-8">
         <Image width={914} height={180} src="/logo.png" alt="LabaLokal" className="h-auto w-full max-w-64" />
-        <p className="mt-5 font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
-          Harga jual per kota
-        </p>
-        <h1 className="mt-1 font-heading text-4xl font-extrabold">
-          {mode === "masuk" ? "Masuk ke LabaLokal" : "Buat akun LabaLokal"}
+        <h1 className="mt-6 font-heading text-3xl font-bold">
+          {mode === "masuk" ? "Masuk ke warung" : "Buat akun warung"}
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-ink/70">
-          Pilih kota, cek modal resepmu, lalu lihat saran harga jual per porsi.
-        </p>
-
-        <Link href="/demo" className="mt-4 block text-center brutal-btn bg-warning-yellow p-3 font-bold">Coba demo tanpa akun</Link>
         <form className="mt-6 space-y-4" onSubmit={submit}>
           <label className="block font-heading text-sm font-bold">
             Email
@@ -108,11 +100,6 @@ function LoginContent() {
               className="mt-1 w-full bg-cream p-3 font-mono brutal-border-2"
               placeholder="nama@email.com"
             />
-            {mode === "daftar" ? (
-              <span className="mt-1 block text-xs font-medium text-ink/60">
-                Boleh Gmail, Yahoo, atau email lain. Tidak perlu verifikasi email.
-              </span>
-            ) : null}
           </label>
           <label className="block font-heading text-sm font-bold">
             Kata sandi
@@ -124,7 +111,7 @@ function LoginContent() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               className="mt-1 w-full bg-cream p-3 font-mono brutal-border-2"
-              placeholder="Minimal 8 karakter"
+              placeholder={mode === "daftar" ? "Minimal 8 karakter" : undefined}
             />
           </label>
 
@@ -153,6 +140,7 @@ function LoginContent() {
         >
           {mode === "masuk" ? "Belum punya akun? Daftar" : "Sudah punya akun? Masuk"}
         </button>
+        <Link href="/demo" className="mt-2 block py-2 text-center text-sm font-semibold text-accent-green underline">Coba demo tanpa akun</Link>
       </section>
     </main>
   );

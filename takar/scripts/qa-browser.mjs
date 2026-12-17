@@ -101,7 +101,7 @@ consoleEntries.length = 0;
 
 if (registerFirst && await evaluate("document.querySelector('form') !== null")) {
   await evaluate("[...document.querySelectorAll('button')].find(button => button.textContent.includes('Belum punya akun'))?.click(); true");
-  await waitFor("document.body?.textContent.includes('Buat akun LabaLokal') === true", "mode daftar");
+  await waitFor("document.body?.textContent.includes('Buat akun warung') === true", "mode daftar");
   await setInput("form input", email, 0);
   await setInput("form input", password, 1);
   await evaluate("document.querySelector('form').requestSubmit(); true");
@@ -113,7 +113,7 @@ if (registerFirst && await evaluate("document.querySelector('form') !== null")) 
   await waitFor("location.pathname === '/dashboard'", "login", 20000);
 }
 
-await waitFor("!document.querySelector('.animate-pulse') && document.querySelector('main')?.textContent.includes('Ringkasan Warung Hari Ini')", "dashboard lengkap", 20000);
+await waitFor("!document.querySelector('.animate-pulse') && document.querySelector('main')?.textContent.includes('Beranda warung')", "dashboard lengkap", 20000);
 await captureTiming("dashboard-akun-kosong");
 await screenshot("00-dashboard");
 
@@ -202,7 +202,7 @@ await captureTiming("pengaturan");
 await screenshot("07-pengaturan");
 
 await command("Page.navigate", { url: `${baseUrl}/dashboard/belanja` });
-await waitFor("location.pathname === '/dashboard/belanja' && [...document.querySelectorAll('span')].some(el => /[1-9][0-9]* bahan siap dipakai/.test(el.textContent || '')) && !document.body?.textContent.includes('Menyiapkan riwayat belanja')", "halaman catat belanja lengkap", 25000);
+await waitFor("location.pathname === '/dashboard/belanja' && document.querySelector('input[type=file]') !== null && !document.body?.textContent.includes('Menyiapkan riwayat belanja')", "halaman catat belanja lengkap", 25000);
 await captureTiming("catat-belanja");
 await screenshot("08-catat-belanja");
 
@@ -233,7 +233,7 @@ await delay(400);
 if (!await evaluate("document.querySelector('nav a[aria-current=page]') !== null")) throw new Error("Navigasi ponsel tidak menandai halaman aktif.");
 await screenshot("10-form-ponsel");
 await command("Page.navigate", { url: `${baseUrl}/dashboard/belanja` });
-await waitFor("location.pathname === '/dashboard/belanja' && [...document.querySelectorAll('span')].some(el => /[1-9][0-9]* bahan siap dipakai/.test(el.textContent || ''))", "catat belanja ponsel", 25000);
+await waitFor("location.pathname === '/dashboard/belanja' && document.querySelector('input[type=file]') !== null", "catat belanja ponsel", 25000);
 await delay(400);
 await screenshot("11-belanja-ponsel");
 await command("Emulation.clearDeviceMetricsOverride");

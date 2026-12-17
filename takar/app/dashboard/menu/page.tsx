@@ -32,14 +32,6 @@ export default async function MenuPage() {
         </Link>
       </header>
       <MenuList menus={menus} />
-      <div className="bg-cream p-6 brutal-card">
-        <h2 className="font-heading text-lg font-bold">
-          Cara LabaLokal Menghitung Modal
-        </h2>
-        <p className="mt-1 text-sm text-ink/80">
-          Buka salah satu menu untuk membandingkan harga jual per kota. Modal dihitung dari bahan dan biaya tambahan untuk satu porsi.
-        </p>
-      </div>
     </div>
   );
 }

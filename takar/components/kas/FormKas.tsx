@@ -11,10 +11,12 @@ const field = "mt-1 block w-full bg-cream p-2 brutal-border-2";
 
 export function FormKas({
   today,
+  canParseNote,
   menus,
   initial,
 }: {
   today: string;
+  canParseNote: boolean;
   menus: Menu[];
   initial: Initial;
 }) {
@@ -81,9 +83,9 @@ export function FormKas({
     <section id="catat-transaksi" className="scroll-mt-24 brutal-card bg-white p-5 sm:p-6">
       <h2 className="font-heading text-xl font-bold">Catat transaksi</h2>
       <fieldset disabled={busy} className="space-y-4">
-        <details className="my-3">
+        {canParseNote && <details className="my-3">
           <summary className="cursor-pointer font-bold">
-            Isi dengan CatatKas AI
+            Isi dari catatan transaksi
           </summary>
           <label>
             Catatan transaksi
@@ -102,7 +104,7 @@ export function FormKas({
           >
             Buat draf
           </button>
-        </details>
+        </details>}
         <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
           <label>
             Jenis transaksi

@@ -292,8 +292,8 @@ export async function parseReceipt(options: {
       hash: inputHash,
       message: "Nota belum berhasil dibaca.",
       error: result.success
-        ? checked.valid ? "Hasil bacaan belum dapat dipakai." : checked.error
-        : result.error || "Layanan pembaca nota sedang tidak tersedia. Coba lagi sebentar.",
+        ? "Foto belum terbaca. Coba foto yang lebih jelas atau isi barang manual."
+        : "Pembacaan foto sedang tidak tersedia. Coba lagi atau isi barang manual.",
     };
   }
 

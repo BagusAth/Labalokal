@@ -106,19 +106,7 @@ export function BiayaTambahanForm({ rows, errors, onChange }: Props) {
     <section className="space-y-4 bg-white p-5 brutal-border-2">
       <div>
         <h2 className="font-heading text-xl font-extrabold">Kemasan dan biaya kecil</h2>
-        <p className="mt-1 max-w-3xl text-sm text-ink/70">
-          Harga tiap warung berbeda. Masukkan harga belanjamu sendiri—LabaLokal tidak memakai angka tebakan.
-        </p>
       </div>
-
-      {rows.length === 0 ? (
-        <div className="bg-cream p-4 text-sm brutal-border-2">
-          <strong className="font-heading">Belanja kemasan langsung satu pak?</strong>
-          <p className="mt-1 text-ink/70">
-            Contoh: satu pak Rp 28.000 berisi 500 lembar berarti Rp 56 untuk satu porsi.
-          </p>
-        </div>
-      ) : null}
 
       <div className="space-y-4">
         {rows.map((row, index) => {

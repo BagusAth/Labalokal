@@ -53,7 +53,7 @@ export async function parseEntry(
   const business = await getCurrentBusinessId();
   const key = process.env.GEMINI_API_KEY_NEXT || process.env.GEMINI_API_KEY;
   if (!key)
-    return { error: "AI belum diaktifkan. Isi formulir manual di bawah." };
+    return { error: "Pembacaan catatan belum tersedia. Isi transaksi lewat formulir." };
   if (typeof text !== "string" || !text.trim() || text.length > 800)
     return { error: "Tulis satu transaksi, maksimal 800 karakter." };
   const { menus } = await getDbMenus();
@@ -112,7 +112,7 @@ export async function parseEntry(
   } catch {
     return {
       error:
-        "AI belum dapat membaca catatan. Teks tetap tersedia untuk diisi manual.",
+        "Catatan belum terbaca. Isi transaksi lewat formulir.",
     };
   }
 }

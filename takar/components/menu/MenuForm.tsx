@@ -209,9 +209,7 @@ export function MenuForm({
   return (
     <div className="space-y-8">
       <section className="bg-white p-6 sm:p-8 brutal-card">
-        <span className="mb-2 inline-block bg-accent-green px-2.5 py-0.5 font-mono text-xs font-bold uppercase text-white">Catatan Resep</span>
-        <h1 className="font-heading text-3xl font-extrabold sm:text-4xl">{edit ? "Ubah resep menu" : "Sekali masak, kamu memakai bahan apa saja?"}</h1>
-        <p className="mt-2 max-w-2xl text-sm font-medium text-ink/80 sm:text-lg">Ketik nama bahan seperti biasa. Kalau belum ada, kamu bisa langsung menambahkannya dan mengisi harga belanja.</p>
+        <h1 className="font-heading text-3xl font-extrabold sm:text-4xl">{edit ? "Ubah resep menu" : "Tambah menu"}</h1>
       </section>
 
       <form onSubmit={handleSubmit} className="relative space-y-6 bg-cream-surface p-6 sm:p-8 brutal-card">
@@ -229,7 +227,12 @@ export function MenuForm({
             />
           </label>
           <label data-tour="menu-yield" className="font-heading text-sm font-bold">Sekali masak jadi berapa porsi?<input required name="batchYield" type="number" inputMode="numeric" min="1" step="1" value={batchYield} onChange={(event) => setBatchYield(event.target.value === "" ? "" : Number(event.target.value))} className="mt-1 w-full bg-white p-3 font-mono brutal-border-2 focus:bg-warning-yellow/10 focus:outline-none" /></label>
-          <label className="font-heading text-sm font-bold">Kira-kira laku berapa porsi per minggu? (boleh kosong)<input type="number" min="0" value={weeklyVolume} onChange={(event) => setWeeklyVolume(event.target.value === "" ? "" : Number(event.target.value))} className="mt-1 w-full bg-white p-3 font-mono brutal-border-2 focus:bg-warning-yellow/10 focus:outline-none" /><span className="mt-1 block text-xs font-normal text-ink/60">Angka ini hanya perkiraan dari ingatanmu.</span></label>
+          <label className="font-heading text-sm font-bold">
+            Perkiraan porsi terjual per minggu (opsional)
+            <input type="number" min="0" value={weeklyVolume}
+              onChange={(event) => setWeeklyVolume(event.target.value === "" ? "" : Number(event.target.value))}
+              className="mt-1 w-full bg-white p-3 font-mono brutal-border-2" />
+          </label>
         </div>
 
         <section className="space-y-4 bg-cream p-5 brutal-border-2">

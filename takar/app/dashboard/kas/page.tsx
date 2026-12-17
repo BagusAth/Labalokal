@@ -26,6 +26,7 @@ export default async function Page({
       <h1 className="font-heading text-3xl font-bold">Buku kas</h1>
       <RingkasanKas />
       <FormKas
+        canParseNote={Boolean(process.env.GEMINI_API_KEY_NEXT?.trim() || process.env.GEMINI_API_KEY?.trim())}
         today={ledger.today}
         menus={menus
           .filter((m) => m.status !== "diistirahatkan")

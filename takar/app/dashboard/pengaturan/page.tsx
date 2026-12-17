@@ -118,9 +118,6 @@ export default function SettingsPage() {
           <h1 className="font-heading text-3xl font-extrabold sm:text-4xl">
             Pengaturan Warung
           </h1>
-          <p className="mt-1 text-ink/80 text-sm">
-            Atur nama dan lokasi acuan harga pasar untuk warungmu.
-          </p>
         </div>
       </div>
 
@@ -129,7 +126,7 @@ export default function SettingsPage() {
       ) : (
         <form onSubmit={handleSave} className="mt-6 max-w-2xl space-y-6">
           <label className="block font-heading text-sm font-bold">
-            Nama Warung Kamu
+            Nama warung
             <input
               data-tour="settings-name"
               required
@@ -167,16 +164,13 @@ export default function SettingsPage() {
               </select>
             </label>
 
-            <div className="bg-cream p-3 text-xs brutal-border-2">
-              Harga kemasan dan biaya kecil diisi untuk setiap menu karena harga grosir dan kebutuhan bungkus bisa berbeda.
-            </div>
           </div>
 
           <div className="bg-cream p-4 font-mono text-xs brutal-border-2 space-y-1">
             <div className="flex items-center gap-2">
-              <b>HARGA BAHAN ACUAN:</b>
+              <b>Harga pasar</b>
               <span className={`${priceStale ? "bg-warning-yellow" : "bg-bright-green"} px-2 py-0.5 border border-ink text-ink font-bold`}>
-                DATA TERAKHIR {latestPriceText.toUpperCase()}
+                {latestPriceText}
               </span>
             </div>
             <p className="mt-1 text-ink/70">Diperbarui: {lastSyncText}</p>

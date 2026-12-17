@@ -9,6 +9,7 @@ import type { AlertTampil } from "@/lib/services/alerts";
 import { tanggalIndonesia } from "@/lib/tanggal";
 
 interface DashboardHomeProps {
+  guideAvailable: boolean;
   businessName: string;
   regionName: string;
   menus: Menu[];
@@ -17,6 +18,7 @@ interface DashboardHomeProps {
 }
 
 export function DashboardHome({
+  guideAvailable,
   businessName,
   regionName,
   menus,
@@ -47,6 +49,7 @@ export function DashboardHome({
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {guideAvailable && <Link href="/dashboard/panduan" className="action-secondary">Panduan awal</Link>}
           <Link href="/dashboard/etalase" className="action-secondary">
             <Store size={16} aria-hidden="true" />
             Kelola etalase
@@ -101,7 +104,7 @@ export function DashboardHome({
         <SectionTitle
           title="Daftar menu"
           note="Perkiraan dampak uang mingguan terbesar ditampilkan lebih dulu."
-          action={
+          action={activeCount > 0 &&
             <Link
               href="/dashboard/menu/tambah"
               className="brutal-btn bg-warning-yellow px-4 py-2 text-xs font-heading font-bold"
@@ -119,9 +122,7 @@ export function DashboardHome({
                 Belum ada menu yang dihitung
               </h3>
               <p className="mx-auto mt-2 max-w-lg text-sm text-ink/70">
-                Tambahkan menu pertama beserta bahan dan harga jualnya.
-                LabaLokal akan langsung menghitung modal dan sisa uang per
-                porsi.
+                Isi resep dan harga jual untuk melihat modal per porsi.
               </p>
               <Link
                 href="/dashboard/menu/tambah"

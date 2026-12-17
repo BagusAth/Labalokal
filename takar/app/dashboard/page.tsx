@@ -13,6 +13,7 @@ export default async function DashboardPage() {
   ]);
   return (
     <DashboardHome
+      guideAvailable={!profile.onboarding_completed_at}
       businessName={profile.name}
       regionName={profile.region_name}
       menus={menus}

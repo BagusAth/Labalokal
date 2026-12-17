@@ -27,7 +27,7 @@ function SimulatorContent() {
   const searchParams = useSearchParams();
   const requestedMenu = searchParams.get("menuId");
   const requestedPrice = Number(searchParams.get("price"));
-  const initialPrice = Number(searchParams.get("price")) || 18000;
+  const [baseSellPrice, setBaseSellPrice] = useState(0);
 
   const [menus, setMenus] = useState<MenuItemOption[]>([]);
   const [selectedMenuId, setSelectedMenuId] = useState("");
@@ -38,9 +38,9 @@ function SimulatorContent() {
   const [ing2, setIng2] = useState({ name: "Bahan kedua", basePrice: 0, portionQty: 0, unit: "kg" });
   const [otherCost, setOtherCost] = useState(0);
 
-  const [slider1Pct, setSlider1Pct] = useState(20);
-  const [slider2Pct, setSlider2Pct] = useState(30);
-  const [jual, setJual] = useState(initialPrice);
+  const [slider1Pct, setSlider1Pct] = useState(0);
+  const [slider2Pct, setSlider2Pct] = useState(0);
+  const [jual, setJual] = useState(0);
 
   // 1. Ambil daftar menu dari database
   useEffect(() => {
@@ -106,9 +106,9 @@ function SimulatorContent() {
             .reduce((total, ingredient) => total + Number(ingredient.cost || 0), 0);
           setOtherCost(Math.max(0, Number(data.menu?.modal || 0) - simulatedIngredientCost));
 
-          if (data.menu?.sellPrice) {
-            setJual(requestedMenu === selectedMenuId && requestedPrice > 0 ? requestedPrice : data.menu.sellPrice);
-          }
+          const price = requestedMenu === selectedMenuId && requestedPrice > 0 ? requestedPrice : Number(data.menu?.sellPrice) || 0;
+          setBaseSellPrice(price);
+          setJual(price);
           setErrorMessage(null);
         } else {
           setErrorMessage(data.error || "Rincian menu belum dapat dimuat.");
@@ -145,36 +145,19 @@ function SimulatorContent() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Link
-          href="/dashboard"
-          className="brutal-btn bg-white px-3 py-1.5 font-mono text-xs font-bold"
-        >
-          Kembali ke Beranda
-        </Link>
-        <span className="bg-warning-yellow px-2 py-1 font-mono text-xs font-bold brutal-border-2">
-          Perubahan di sini belum mengubah harga jual
-        </span>
-      </div>
-
-      <section className="bg-white p-6 sm:p-8 brutal-card">
-        <span className="bg-critical-red px-2.5 py-0.5 font-mono text-xs font-bold text-white">
-          COBA SEBELUM GANTI HARGA
-        </span>
-        <h1 className="mt-2 font-heading text-3xl font-extrabold sm:text-4xl lg:text-5xl">
-          “Kalau harga bahan naik, untungmu jadi berapa?”
-        </h1>
-        <p className="mt-2 max-w-3xl text-ink/80 text-sm sm:text-base">
-          Pilih menu, lalu geser harga bahan untuk melihat sisa untung setiap porsinya.
-        </p>
+      <section className="brutal-card bg-white p-6 sm:p-8">
+        <h1 className="font-heading text-3xl font-bold sm:text-4xl">Simulasi harga</h1>
+        <p className="mt-2 text-sm text-ink/70">Perubahan dalam simulasi ini tidak mengganti harga menu.</p>
 
         {/* Menu Selector */}
         <div className="mt-6 flex flex-wrap items-center gap-3 border-t-2 border-ink/20 pt-4">
-          <span className="font-heading font-bold text-sm">PILIH MENU:</span>
+          <span className="font-heading font-bold text-sm">Menu</span>
           <select
             value={selectedMenuId}
             onChange={(event) => {
               setLoadingMenu(true);
+              setSlider1Pct(0);
+              setSlider2Pct(0);
               setSelectedMenuId(event.target.value);
             }}
             className="bg-cream font-heading font-extrabold text-sm p-2.5 brutal-border-2 max-w-md"
@@ -203,7 +186,7 @@ function SimulatorContent() {
         <section className="bg-white p-6 text-center brutal-card sm:p-8">
           <h2 className="font-heading text-2xl font-extrabold">Belum ada menu untuk dicoba</h2>
           <p className="mx-auto mt-2 max-w-lg text-sm text-ink/70">
-            Tambahkan resep dan harga jual menu pertama. Setelah tersimpan, menu itu otomatis tersedia di sini.
+            Tambahkan satu resep untuk menghitung perubahan modalnya.
           </p>
           <Link
             href="/dashboard/menu/tambah"
@@ -215,30 +198,29 @@ function SimulatorContent() {
       ) : (
         <div className="grid items-start gap-8 lg:grid-cols-12">
           <div className="space-y-8 bg-white p-6 sm:p-8 brutal-card lg:col-span-7">
-            <Slider
-              label={`1. COBA HARGA ${ing1.name.toUpperCase()}`}
+            {ing1.basePrice > 0 && <Slider
+              label={`Harga ${ing1.name}`}
               subtext={`Harga sekarang ${formatRupiah(ing1.basePrice)}/${ing1.unit}, dicoba menjadi ${formatRupiah(simPrice1)}/${ing1.unit}`}
               value={slider1Pct}
               min={-20}
               max={50}
               onChange={setSlider1Pct}
-            />
+            />}
 
-            <Slider
-              label={`2. COBA HARGA ${ing2.name.toUpperCase()}`}
+            {ing2.basePrice > 0 && <Slider
+              label={`Harga ${ing2.name}`}
               subtext={`Harga sekarang ${formatRupiah(ing2.basePrice)}/${ing2.unit}, dicoba menjadi ${formatRupiah(simPrice2)}/${ing2.unit}`}
               value={slider2Pct}
               min={-30}
               max={100}
               onChange={setSlider2Pct}
-            />
+            />}
 
             <Slider
-              label="3. UBAH RENCANA HARGA JUAL"
-              subtext="Tentukan target harga jual per porsi di warungmu"
+              label="Harga jual per porsi"
               value={jual}
-              min={Math.max(1000, Math.round(totalModal * 0.7))}
-              max={Math.round(totalModal * 2.5)}
+              min={Math.min(baseSellPrice, Math.max(1000, Math.round(totalModal * 0.7)))}
+              max={Math.max(1500, baseSellPrice, Math.round(totalModal * 2.5))}
               step={500}
               onChange={setJual}
               money
@@ -246,15 +228,15 @@ function SimulatorContent() {
 
             <div className="bg-cream p-4 font-mono text-xs border border-ink space-y-1.5">
               <div className="font-bold text-ink uppercase">Takaran untuk satu porsi:</div>
-              <div>{ing1.name}: {ing1.portionQty.toFixed(3)} {ing1.unit} × {formatRupiah(simPrice1)} = <b>{formatRupiah(cost1)}</b></div>
-              <div>{ing2.name}: {ing2.portionQty.toFixed(3)} {ing2.unit} × {formatRupiah(simPrice2)} = <b>{formatRupiah(cost2)}</b></div>
+              {ing1.basePrice > 0 && <div>{ing1.name}: {ing1.portionQty.toFixed(3)} {ing1.unit} × {formatRupiah(simPrice1)} = <b>{formatRupiah(cost1)}</b></div>}
+              {ing2.basePrice > 0 && <div>{ing2.name}: {ing2.portionQty.toFixed(3)} {ing2.unit} × {formatRupiah(simPrice2)} = <b>{formatRupiah(cost2)}</b></div>}
               <div>Bahan pelengkap dan kemasan: <b>{formatRupiah(otherCost)}</b></div>
             </div>
           </div>
 
           <div className="space-y-6 bg-ink p-6 text-cream brutal-card lg:col-span-5">
             <div className="flex justify-between border-b border-white/20 pb-3 font-mono text-xs">
-              <span>HASIL PERCOBAAN:</span>
+              <span>Hasil simulasi</span>
               <b
                 className={`px-2 py-0.5 ${
                   healthy
@@ -264,13 +246,13 @@ function SimulatorContent() {
                       : "bg-warning-yellow text-ink"
                 }`}
               >
-                STATUS: {status.toUpperCase()}
+                {status}
               </b>
             </div>
 
             <div>
               <span className="font-mono text-xs text-cream/70">
-                SISA SETELAH MODAL PER PORSI:
+                Sisa per porsi
               </span>
               <div
                 className={`font-mono text-5xl font-black ${
@@ -284,38 +266,18 @@ function SimulatorContent() {
                 {formatRupiah(profit)}
               </div>
               <span className="font-mono text-xs text-cream/70">
-                {profitRate.toFixed(1)} dari tiap seratus rupiah penjualan
+                {profitRate.toLocaleString("id-ID", {maximumFractionDigits: 1})}% dari harga jual
               </span>
             </div>
 
             <div className="space-y-3 bg-white/10 p-4 font-mono text-xs brutal-border-2">
               <Row label="Harga Jualmu" value={formatRupiah(jual)} />
               <Row label="Total Modal Baru" value={formatRupiah(totalModal)} />
-              <Row
-                label="Sisa Setelah Modal"
-                value={`${profit >= 0 ? "+" : ""}${formatRupiah(profit)} / porsi`}
-              />
             </div>
 
             <p className="font-mono text-[11px] leading-relaxed text-cream/70">
               Belum dikurangi sewa tempat, listrik bulanan, dan gaji pemilik.
             </p>
-
-            <div
-              className={`p-3 text-xs leading-relaxed border-2 ${
-                loss
-                  ? "bg-critical-red/30 border-critical-red text-cream"
-                  : healthy
-                    ? "bg-bright-green/20 border-bright-green text-bright-green"
-                    : "bg-warning-yellow/20 border-warning-yellow text-warning-yellow"
-              }`}
-            >
-              {loss
-                ? "RUGI: Harga jual belum menutup modal satu porsi. Naikkan harga jual atau kurangi takaran bahan."
-                : healthy
-                  ? `AMAN. Untungnya ${profitRate.toFixed(1)} dari tiap seratus rupiah penjualan — masih kuat menahan harga naik.`
-                  : `UNTUNG TIPIS (${profitRate.toFixed(1)}%): Untung mudah habis jika harga bahan naik lagi. Coba jual di ${formatRupiah(Math.ceil((totalModal / 0.85) / 500) * 500)}.`}
-            </div>
 
             <Link
               href={`/dashboard/menu/${selectedMenuId}`}

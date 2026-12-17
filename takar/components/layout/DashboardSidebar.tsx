@@ -38,23 +38,23 @@ function isActiveRoute(pathname: string, href: string) {
 }
 
 interface DashboardSidebarProps {
-  businessName?: string;
-  regionName?: string;
-  criticalCount?: number;
-  menuCount?: number;
-  lastSyncText?: string;
-  priceDateText?: string | null;
-  priceStale?: boolean;
+  businessName: string;
+  regionName: string;
+  criticalCount: number;
+  menuCount: number;
+  lastSyncText: string;
+  priceDateText: string | null;
+  priceStale: boolean;
 }
 
 export function DashboardSidebar({
-  businessName = "Warung Bu Sri",
-  regionName = "Kota Semarang",
-  criticalCount = 1,
-  menuCount = 6,
-  lastSyncText = "Hari ini",
+  businessName,
+  regionName,
+  criticalCount,
+  menuCount,
+  lastSyncText,
   priceDateText,
-  priceStale = false,
+  priceStale,
 }: DashboardSidebarProps) {
   const pathname = usePathname();
 

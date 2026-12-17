@@ -54,9 +54,6 @@ export default async function MenuDetailPage({
           </Link>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <span className="bg-warning-yellow px-2 py-1 font-mono text-xs font-bold brutal-border-2">
-            Harga bahan diperiksa setiap hari
-          </span>
           <MenuAvailabilityAction menuId={id} active={status !== "diistirahatkan"} />
           <MenuDeleteAction menuId={id} menuName={menu.name} />
         </div>
@@ -78,20 +75,17 @@ export default async function MenuDetailPage({
                         : "bg-bright-green text-ink"
                 }`}
               >
-                STATUS: {status.toUpperCase()} ({profitRate.toLocaleString("id-ID")}%)
+                {status} ({profitRate.toLocaleString("id-ID")}%)
               </span>
               <span className="font-mono text-xs font-bold text-ink/70">
                 {menu.category} · Sekali masak menghasilkan {menu.batchYield} porsi
               </span>
             </div>
-            <h1 className="font-heading text-4xl font-extrabold uppercase tracking-tight sm:text-5xl">
+            <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">
               {menu.name}
             </h1>
-            <p className="mt-1 text-sm text-ink/80">
-              Modal satu porsi dihitung dari jumlah bahan untuk sekali masak, lalu dibagi menjadi {menu.batchYield} porsi.
-            </p>
           </div>
-          <div className="min-w-[280px] bg-cream p-5 shadow-[4px_4px_0_#111] brutal-border-2">
+          <div className="min-w-0 bg-cream p-5 brutal-border-2">
             <span className="block font-mono text-xs font-bold uppercase text-ink/70">
               Sisa Setelah Modal Per Porsi:
             </span>
@@ -101,7 +95,7 @@ export default async function MenuDetailPage({
                   ? "text-critical-red"
                   : status === "tipis"
                     ? "text-critical-red"
-                    : "text-bright-green"
+                    : "text-accent-green"
               }`}
             >
               {formatRupiah(profit)}
@@ -112,100 +106,30 @@ export default async function MenuDetailPage({
             </div>
           </div>
         </div>
-        <div className="mt-6 border-2 border-dashed border-ink bg-warning-yellow/30 p-3 font-mono text-xs font-bold sm:text-sm">
-          <span>
-            PENTING: Modal di atas{" "}
-            <u className="decoration-critical-red decoration-2">
-              belum dikurangi sewa tempat dan listrik bulanan.
-            </u>{" "}
-            Untung riil yang kamu bawa pulang lebih tipis lagi!
-          </span>
-        </div>
+        <p className="mt-4 text-sm text-ink/70">Sisa per porsi belum memperhitungkan sewa dan listrik bulanan.</p>
       </section>
 
       <Suspense fallback={<p role="status">Mengambil harga bahan per kota…</p>}>
         <HargaLokasi komisi={query.komisi && /^([0-9]|[12][0-9]|3[0-5])$/.test(query.komisi) ? Number(query.komisi) : 20} menu={menu} regionId={profile.region_id} pilihan={typeof query.wilayah === "string" ? query.wilayah : undefined} />
       </Suspense>
 
-      {/* Driver Investigation Section (BR-04) */}
-      <section className="border-t-8 border-t-critical-red bg-cream-surface p-6 sm:p-8 brutal-card">
-        <div className="mb-6 max-w-2xl">
-          <span className="inline-block bg-critical-red px-2 py-0.5 font-mono text-xs font-bold uppercase text-white">
-            PENYEBAB UTAMA
-          </span>
-          <h2 className="mt-2 font-heading text-3xl font-extrabold sm:text-4xl">
-            Apa yang paling memengaruhi untung?
-          </h2>
-          <p className="mt-1 font-medium text-ink/80">
-            LabaLokal melihat berapa rupiah tambahan biaya untuk setiap porsi berdasarkan takaran resep warungmu.
-          </p>
-        </div>
-
+      <section className="brutal-card bg-white p-6 sm:p-8">
+        <h2 className="font-heading text-2xl font-bold">Perubahan biaya bahan per porsi</h2>
         {driver ? (
-          <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-12">
-            <div className="relative bg-critical-red p-6 text-white shadow-[4px_4px_0_#111] brutal-border md:col-span-6">
-              <span className="absolute right-3 -top-3 bg-warning-yellow px-2 py-0.5 text-xs font-heading font-extrabold text-ink brutal-border-2">
-                BIANG KEROK UTAMA
-              </span>
-              <h3 className="font-heading text-2xl font-extrabold">
-                {driver.driverName.toUpperCase()}
-              </h3>
-              <strong className="my-2 block font-mono text-5xl text-warning-yellow sm:text-6xl">
-                +{formatRupiah(driver.driverRp)}
-              </strong>
-              <span className="inline-block bg-ink/30 p-2 font-mono text-sm font-bold uppercase">
-                Penyebab Terbesar Kenaikan Modal (+{driver.driverPct}%)
-              </span>
-              <p className="mt-3 text-xs leading-relaxed sm:text-sm">
-                Karena resepmu memakai bahan ini dalam takaran dominan, kenaikan harga per kilogramnya langsung menguras kantong sebesar {formatRupiah(driver.driverRp)} per porsi!
-              </p>
+          <dl className="mt-4 divide-y divide-ink/15">
+            <div className="flex flex-wrap justify-between gap-2 py-2">
+              <dt>{driver.driverName} · harga bahan naik {driver.driverPct}%</dt>
+              <dd className="font-semibold">+{formatRupiah(driver.driverRp)} / porsi</dd>
             </div>
-
-            <div className="flex justify-center md:col-span-1">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl font-heading font-bold shadow-[2px_2px_0_#111] brutal-border-2">
-                VS
-              </span>
-            </div>
-
-            <div className="relative bg-warning-yellow p-5 text-ink shadow-[4px_4px_0_#111] brutal-border md:col-span-5">
-              <h3 className="font-heading text-xl font-extrabold">
-                {driver.altName.toUpperCase()}
-              </h3>
-              <strong className="my-1 block font-mono text-3xl text-critical-red sm:text-4xl">
-                +{formatRupiah(driver.altRp)}
-              </strong>
-              <span className="inline-block bg-white p-1.5 font-mono text-xs font-bold uppercase border border-ink">
-                Persentase {driver.altPct}%, tapi dampaknya kecil
-              </span>
-              <p className="mt-3 text-xs leading-relaxed">
-                Meskipun lonjakan persentasenya tinggi, takaran bahan ini sedikit, sehingga kontribusi kenaikannya hanya {formatRupiah(driver.altRp)}.
-              </p>
-            </div>
-          </div>
-        ) : (
-          <div className="bg-white p-6 font-mono text-sm brutal-border-2">
-            Biaya bahan untuk menu ini stabil dalam 7 hari terakhir. Tidak ada kenaikan besar yang perlu dikejar.
-          </div>
-        )}
-
-        <div className="mt-6 flex flex-col items-center justify-between gap-4 bg-ink p-4 text-cream brutal-border sm:flex-row">
-          <div>
-            <strong className="font-heading text-lg text-warning-yellow sm:text-xl">
-              {driver
-                ? `“${driver.driverName} yang bikin modal naik — bukan ${driver.altName}.”`
-                : "“Biaya bahan baku saat ini berada di batas wajar.”"}
-            </strong>
-            <p className="text-xs text-cream/80">
-              Coba minta harga yang lebih baik ke pemasok, atau uji harga jual baru lewat halaman Coba Harga.
-            </p>
-          </div>
-          <Link
-            href={`/dashboard/simulator?menuId=${id}&price=${sellPrice}`}
-            className="brutal-btn whitespace-nowrap bg-bright-green px-4 py-2 text-xs font-heading font-extrabold text-ink"
-          >
-            Coba Perubahan Harga
-          </Link>
-        </div>
+            {driver.altRp > 0 && <div className="flex flex-wrap justify-between gap-2 py-2">
+              <dt>{driver.altName} · harga bahan naik {driver.altPct}%</dt>
+              <dd>+{formatRupiah(driver.altRp)} / porsi</dd>
+            </div>}
+          </dl>
+        ) : <p className="mt-2 text-sm text-ink/70">Belum ada kenaikan yang terukur pada bahan resep ini.</p>}
+        <Link href={`/dashboard/simulator?menuId=${id}&price=${sellPrice}`} className="action-secondary mt-4">
+          Simulasikan harga
+        </Link>
       </section>
 
       {/* Ingredient Breakdown & Recommendation */}
@@ -214,11 +138,8 @@ export default async function MenuDetailPage({
         <section className="bg-white p-6 brutal-card lg:col-span-7">
           <div className="mb-4 flex items-center justify-between border-b-2 border-dashed border-ink pb-4">
             <div>
-              <span className="font-mono text-xs font-bold uppercase text-ink/70">
-                RINCIAN BIAYA BAHAN
-              </span>
               <h2 className="font-heading text-2xl font-extrabold">
-                Komposisi Modal Menu
+                Rincian modal per porsi
               </h2>
             </div>
             <span className="bg-cream p-1.5 font-mono text-xs font-bold border border-ink">
@@ -296,45 +217,13 @@ export default async function MenuDetailPage({
 
         {/* Aside: Smart Recommendation & Price Action */}
         <aside className="space-y-6 lg:col-span-5">
-          <div className="bg-warning-yellow p-5 brutal-card">
-            <h3 className="font-heading text-xl font-extrabold">
-              “Hitungan Berdasarkan Resep Asli”
+          <div className="cash-sheet">
+            <h3 className="font-heading text-xl font-bold">
+              {priceAdjustment > 0 ? "Saran harga jual" : "Harga jual saat ini"}
             </h3>
-            <p className="mt-1 text-xs leading-relaxed">
-              Resep dihitung dari takaran sekali masak yang menghasilkan {menu.batchYield} porsi. Harga bahan diperbarui otomatis setiap hari kerja.
-            </p>
-          </div>
-
-          <div className="border-t-8 border-t-bright-green bg-ink p-6 text-cream brutal-card">
-            <span className="font-mono text-xs font-bold uppercase text-warning-yellow">
-              {priceAdjustment > 0 ? "SARAN HARGA" : "HARGA JUAL"}
-            </span>
-            <h3 className="mt-1 font-heading text-2xl font-extrabold text-white">
-              {priceAdjustment > 0
-                ? "Kalau mau untungmu kembali sehat…"
-                : "Harga jualmu sudah sehat"}
-            </h3>
-            <div className="my-5 border-2 border-white bg-white/10 p-4">
-              <span className="font-mono text-xs text-cream/70">
-                {priceAdjustment > 0 ? "SARAN HARGA JUAL BARU:" : "HARGA JUAL SEKARANG:"}
-              </span>
-              <strong className="my-1 block font-mono text-4xl text-bright-green sm:text-5xl">
-                {formatRupiah(menu.suggestedPrice)}
-              </strong>
-              <div className="flex justify-between border-t border-white/20 pt-2 font-mono text-xs">
-                <span>Harga Sekarang: {formatRupiah(sellPrice)}</span>
-                <span className="font-bold text-warning-yellow">
-                  {priceAdjustment > 0 ? `+${formatRupiah(priceAdjustment)} penyesuaian` : "Harga sudah ideal"}
-                </span>
-              </div>
-            </div>
-            <p className="mb-4 text-xs leading-relaxed text-cream/80">
-              Dengan harga {formatRupiah(menu.suggestedPrice)}, untungmu {priceAdjustment > 0 ? "kembali" : "tetap"} di{" "}
-              <b className="font-mono text-bright-green">
-                {formatRupiah(suggestedProfit)} / porsi ({suggestedMargin}%)
-              </b>
-              .
-            </p>
+            <strong className="my-3 block font-heading text-4xl">{formatRupiah(menu.suggestedPrice)}</strong>
+            {priceAdjustment > 0 && <p className="mb-2 text-sm">Naik {formatRupiah(priceAdjustment)} dari harga saat ini.</p>}
+            <p className="mb-4 text-sm">Sisa setelah modal {formatRupiah(suggestedProfit)} per porsi ({suggestedMargin}%).</p>
             {priceAdjustment > 0 && (
               <MenuPriceActions
                 menuId={id}
@@ -351,7 +240,6 @@ export default async function MenuDetailPage({
       <DynamicProfitHistory
         menuName={menu.name}
         history={menu.history}
-        currentProfit={profit}
       />
     </div>
   );
@@ -360,11 +248,9 @@ export default async function MenuDetailPage({
 function DynamicProfitHistory({
   menuName,
   history,
-  currentProfit,
 }: {
   menuName: string;
   history: Array<{ date: string; label: string; hpp: number; profit: number }>;
-  currentProfit: number;
 }) {
   if (!history || history.length === 0) {
     return null;
@@ -372,7 +258,7 @@ function DynamicProfitHistory({
 
   const profits = history.map((h) => h.profit);
   const minProfit = Math.min(...profits, 0);
-  const maxProfit = Math.max(...profits, 4000);
+  const maxProfit = Math.max(...profits, 0);
   const range = maxProfit - minProfit || 1;
 
   // Build SVG points: X from 30 to 570, Y from 170 (min) to 30 (max)
@@ -392,7 +278,7 @@ function DynamicProfitHistory({
 
   const peak = Math.max(...profits);
   const firstLabel = history[0]?.label || "";
-  const lastLabel = history[history.length - 1]?.label || "Hari Ini";
+  const last = history[history.length - 1];
 
   return (
     <section className="bg-white p-6 sm:p-8 brutal-card">
@@ -406,26 +292,19 @@ function DynamicProfitHistory({
           </p>
         </div>
         <span className="w-fit bg-cream p-1.5 font-mono text-xs border border-ink">
-          Puncak: {formatRupiah(peak)} · Hari ini:{" "}
-          <b className={currentProfit < 1500 ? "text-critical-red" : "text-bright-green"}>
-            {formatRupiah(currentProfit)}
-          </b>
+          Tertinggi {formatRupiah(peak)} · Terakhir {formatRupiah(last.profit)}
         </span>
       </div>
 
       <div className="overflow-x-auto">
-        <div className="relative h-64 min-w-[600px] bg-cream p-4 brutal-border-2">
+        <div className="relative h-48 sm:h-64 bg-cream p-4 brutal-border-2">
           <svg
             className="relative h-full w-full"
             viewBox={`0 0 ${width} ${height}`}
             preserveAspectRatio="none"
+            role="img"
             aria-label={`Grafik untung 30 hari ${menuName}`}
           >
-            {/* Green safe area (top) */}
-            <rect width={width} height="80" fill="#66BB6A" fillOpacity=".12" />
-            {/* Red alert area (bottom) */}
-            <rect y="130" width={width} height="70" fill="#D62828" fillOpacity=".12" />
-
             {/* Connecting Polyline */}
             <polyline
               fill="none"
@@ -444,15 +323,13 @@ function DynamicProfitHistory({
 
               if (!isKeyPoint) return null;
 
-              const dotColor = p.profit < 1500 ? "#D62828" : p.profit < 2500 ? "#FFC107" : "#2E7D32";
-
               return (
                 <circle
                   key={idx}
                   cx={p.x}
                   cy={p.y}
                   r={isLast ? 7 : 5}
-                  fill={dotColor}
+                  fill="var(--accent-green)"
                   stroke="#111"
                   strokeWidth={isLast ? 3 : 2}
                 />
@@ -460,15 +337,12 @@ function DynamicProfitHistory({
             })}
           </svg>
 
-          <span className="absolute right-4 top-2 bg-critical-red px-2 py-1 text-xs font-mono font-bold text-white brutal-border-2">
-            Hari Ini: {formatRupiah(currentProfit)}
-          </span>
         </div>
 
-        <div className="flex min-w-[600px] justify-between px-4 pt-2 font-mono text-[11px] text-ink/70">
+        <div className="flex justify-between px-4 pt-2 font-mono text-[11px] text-ink/70">
           <span>{firstLabel}</span>
           <span>{history[Math.floor(history.length / 2)]?.label}</span>
-          <span>{lastLabel} (Hari Ini: {formatRupiah(currentProfit)})</span>
+          <span>{last.label}</span>
         </div>
       </div>
     </section>

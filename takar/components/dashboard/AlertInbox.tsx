@@ -69,7 +69,7 @@ export function AlertInbox({ alerts }: { alerts: AlertTampil[] }) {
 
           {a.saran && (
             <p className="mt-3 border-l-4 border-ink pl-3 text-sm">
-              Kalau mau untungnya kembali, harga jualnya perlu{" "}
+              Saran harga jual{" "}
               <strong className="font-heading">
                 Rp {a.saran.harga_saran.toLocaleString("id-ID")}
               </strong>{" "}
@@ -85,7 +85,7 @@ export function AlertInbox({ alerts }: { alerts: AlertTampil[] }) {
                 href={`/dashboard/menu/${a.menuItemId}`}
                 className="brutal-btn bg-warning-yellow px-4 py-2 text-xs font-heading font-bold"
               >
-                Lihat kenapa
+                Lihat rincian menu
               </Link>
             )}
             <button

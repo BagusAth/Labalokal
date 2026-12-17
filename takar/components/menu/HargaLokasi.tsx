@@ -66,7 +66,6 @@ export async function HargaLokasi({ menu, regionId, pilihan, komisi }: {
   return (
     <section id="harga-lokal" aria-labelledby="judul-harga-lokal" className="scroll-mt-20 bg-white p-5 brutal-card sm:p-7">
       <h2 id="judul-harga-lokal" className="font-heading text-2xl font-extrabold">Harga jual per kota</h2>
-      <p className="mt-1 text-sm text-ink/75">Berapa harga {menu.name} untuk jual langsung dan pesan-antar di kota pilihanmu?</p>
       <form id="pilih-wilayah" action={`/dashboard/menu/${menu.id}#harga-lokal`} className="my-5 flex flex-wrap items-end gap-3">
         {hasil.modal === null && <input type="hidden" name="komisi" value={komisi ?? 20}/>}
         <label className="min-w-0 flex-1 font-heading text-sm font-bold">

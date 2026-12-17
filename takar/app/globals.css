@@ -27,8 +27,6 @@
   --font-sans: var(--font-inter);
   --font-heading: var(--font-space-grotesk);
   --font-mono: var(--font-space-mono);
-  --font-hand: var(--font-permanent-marker);
-  --font-marker: var(--font-kalam);
 }
 
 body {
@@ -98,19 +96,7 @@ input[type="checkbox"] { accent-color: var(--accent-green); }
 .quantity-control input { appearance: textfield; width: 2rem; font-weight: 650; }
 .quantity-control input::-webkit-inner-spin-button { appearance: none; }
 input[type="range"] {
-  appearance: none;
-  background: var(--cream-surface);
-  border: 2px solid var(--ink);
-  height: 16px;
-  border-radius: 8px;
-  box-shadow: 2px 2px 0 var(--ink);
-}
-input[type="range"]::-webkit-slider-thumb {
-  appearance: none;
-  height: 28px;
-  width: 28px;
-  border-radius: 50%;
-  background: var(--critical-red);
-  border: 3px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
+  accent-color: var(--accent-green);
+  min-height: 32px;
+  cursor: pointer;
 }

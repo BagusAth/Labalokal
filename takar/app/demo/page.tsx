@@ -43,7 +43,7 @@ export default function Demo() {
       </header>
       <div className="py-7 sm:py-10">
         <h1 className="font-heading text-3xl leading-tight font-bold sm:text-5xl">Berapa harga jual per porsi?</h1>
-        <p className="mt-3 max-w-2xl text-ink/75">Coba satu resep di dua kota. Lihat berapa yang tersisa kalau harga jual tetap atau mengikuti saran.</p>
+        <p className="mt-3 max-w-2xl text-ink/75">Bandingkan harga jual langsung dan pesan-antar di Semarang dan Bandung.</p>
       </div>
       <div className="grid items-start gap-5 md:grid-cols-[1fr_1.1fr]">
         <section className="brutal-card space-y-5 bg-white p-5 sm:p-6" aria-labelledby="recipe-title">
@@ -62,7 +62,7 @@ export default function Demo() {
                 </label>
               ))}
             </div>
-            <p className="mt-2 text-xs text-ink/70">Harga bahan di demo memakai data contoh. Di akun warung, harga pasar mengacu ke PIHPS.</p>
+            <p className="mt-2 text-xs text-ink/70">Harga ayam di simulasi ini memakai data contoh.</p>
           </fieldset>
           <label className="block font-semibold">Cara jual
             <select className="brutal-border mt-2 block w-full bg-white p-3" value={delivery ? "antar" : "langsung"} onChange={(e) => setDelivery(e.target.value === "antar")}>
