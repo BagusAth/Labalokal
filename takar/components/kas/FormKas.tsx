@@ -78,7 +78,7 @@ export function FormKas({
     }
   }
   return (
-    <section className="brutal-card bg-white p-5">
+    <section id="catat-transaksi" className="scroll-mt-24 brutal-card bg-white p-5 sm:p-6">
       <h2 className="font-heading text-xl font-bold">Catat transaksi</h2>
       <fieldset disabled={busy} className="space-y-4">
         <details className="my-3">

@@ -9,11 +9,19 @@ interface MobileHeaderProps {
   hargaBasi?: boolean;
 }
 
-export function MobileHeader({ regionName, hargaTanggal, hargaBasi }: MobileHeaderProps) {
+export function MobileHeader({
+  regionName,
+  hargaTanggal,
+  hargaBasi,
+}: MobileHeaderProps) {
   return (
-    <header className="sticky top-0 z-40 flex items-center justify-between border-b-[3px] border-ink bg-warning-yellow p-3.5 shadow-[2px_2px_0_#111] md:hidden">
-      <Link href="/dashboard" prefetch={false} className="flex items-center gap-2">
-        <span className="flex h-8 w-8 items-center justify-center bg-ink text-xl font-heading font-black text-warning-yellow border-2 border-ink">
+    <header className="sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-ink/15 bg-white px-4 py-2.5 md:hidden">
+      <Link
+        href="/dashboard"
+        prefetch={false}
+        className="flex items-center gap-2"
+      >
+        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-accent-green text-xl font-heading font-black text-white">
           L
         </span>
         <span>
@@ -21,16 +29,18 @@ export function MobileHeader({ regionName, hargaTanggal, hargaBasi }: MobileHead
             LabaLokal
           </strong>
           {/* Jangan mengaku "hari ini" tanpa memeriksa tanggalnya. */}
-          <small className="font-mono text-[10px] font-bold">
+          <small className="block pt-1 text-[10px] leading-tight text-ink/70">
             {regionName ?? "Warungmu"} ·{" "}
-            {hargaTanggal ? `Harga ${hargaTanggal}${hargaBasi ? " · perlu diperbarui" : ""}` : "Harga belum masuk"}
+            {hargaTanggal
+              ? `Harga ${hargaTanggal}${hargaBasi ? " · perlu diperbarui" : ""}`
+              : "Harga belum masuk"}
           </small>
         </span>
       </Link>
       <Link
         href="/dashboard/belanja"
         prefetch={false}
-        className="brutal-btn flex min-h-11 items-center bg-bright-green px-3 py-2 text-xs font-heading font-extrabold"
+        className="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-accent-green/10 px-3 text-xs font-bold text-accent-green"
       >
         Catat Nota
       </Link>

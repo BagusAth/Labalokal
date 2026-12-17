@@ -48,14 +48,24 @@ export default async function Page({
         )}
         <ul>
           {ledger.rows.map((r) => (
-            <li key={r.request_id} className="border-b py-3">
-              <strong>{r.label}</strong> · {tanggalIndonesia(r.date)} ·{" "}
-              {r.kind === "sale" ? r.channel : "pengeluaran"}
-              <p>
-                {r.kind === "sale"
-                  ? `${r.quantity} × ${formatRupiah(r.price)} · komisi ${r.fee}% · `
-                  : ""}
-                Kas {formatRupiah(entryAmounts(r).cash)}
+            <li
+              key={r.request_id}
+              className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 border-b border-ink/10 py-3 last:border-0"
+            >
+              <div className="min-w-0">
+                <strong className="break-words">{r.label}</strong>
+                <p className="text-sm text-ink/70">
+                  {tanggalIndonesia(r.date)} ·{" "}
+                  {r.kind === "sale" ? r.channel : "pengeluaran"}
+                </p>
+                {r.kind === "sale" && (
+                  <p className="text-xs text-ink/70">
+                    {r.quantity} × {formatRupiah(r.price)} · komisi {r.fee}%
+                  </p>
+                )}
+              </div>
+              <p className="font-heading font-bold tabular-nums">
+                {formatRupiah(entryAmounts(r).cash)}
               </p>
             </li>
           ))}

@@ -1,10 +1,15 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { getLedger } from "@/lib/kas/data";
 import { entryAmounts } from "@/lib/kas/ledger";
 import { formatRupiah } from "@/lib/formatRupiah";
 import { tanggalIndonesia } from "@/lib/tanggal";
 
-export async function RingkasanKas() {
+export async function RingkasanKas({
+  showLink = false,
+}: {
+  showLink?: boolean;
+}) {
   const { rows, since, today } = await getLedger();
   const totals = { gross: 0, fees: 0, margin: 0, expense: 0, cash: 0 };
   const daily = new Map<string, number>();
@@ -21,43 +26,58 @@ export async function RingkasanKas() {
       totals[k] += amount[k];
   }
   return (
-    <section className="brutal-card bg-white p-5">
-      <div className="flex flex-wrap justify-between gap-3">
+    <section className="cash-sheet">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-heading text-2xl font-bold">Kas warung</h2>
-          <p className="text-sm">
+          <h2 className="font-heading text-xl font-bold">Kas warung</h2>
+          <p className="mt-1 text-sm text-white/85">
             {tanggalIndonesia(since)} – {tanggalIndonesia(today)} ·{" "}
             {rows.length} transaksi
           </p>
         </div>
-        <Link className="underline font-bold" href="/dashboard/kas">
-          Buka buku kas
-        </Link>
+        {showLink && (
+          <Link
+            href="/dashboard/kas"
+            className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline decoration-white/50 underline-offset-4"
+          >
+            Buka buku kas <ArrowUpRight aria-hidden="true" size={16} />
+          </Link>
+        )}
       </div>
-      <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <dl className="mt-5 grid grid-cols-2 gap-x-5 gap-y-4 lg:grid-cols-4">
+        <div className="col-span-full border-b border-white/30 pb-4">
+          <dt className="text-sm text-white/85">Arus kas bersih</dt>
+          <dd className="mt-1 break-words font-heading text-4xl font-bold tabular-nums tracking-tight sm:text-5xl">
+            {formatRupiah(totals.cash)}
+          </dd>
+        </div>
         {(
           [
             ["Omzet", "gross"],
             ["Komisi", "fees"],
-            ["Sisa setelah HPP dan komisi", "margin"],
             ["Pengeluaran", "expense"],
-            ["Arus kas bersih", "cash"],
+            ["Sisa setelah HPP dan komisi", "margin"],
           ] as const
         ).map(([label, key]) => (
-          <div key={key}>
-            <dt className="text-xs">{label}</dt>
-            <dd className="font-mono font-bold">{formatRupiah(totals[key])}</dd>
+          <div key={key} className="min-w-0">
+            <dt className="text-xs text-white/85">{label}</dt>
+            <dd className="mt-1 break-words font-heading text-lg font-bold tabular-nums">
+              {formatRupiah(totals[key])}
+            </dd>
           </div>
         ))}
       </dl>
       {rows.length > 0 && (
         <details className="mt-4">
-          <summary className="cursor-pointer font-bold">
+          <summary className="cursor-pointer py-1 text-sm font-semibold">
             Arus kas harian · 7 hari
           </summary>
           <dl className="mt-2 grid gap-1">
             {Array.from(daily, ([day, net]) => (
-              <div key={day} className="flex justify-between border-b py-1">
+              <div
+                key={day}
+                className="flex justify-between border-b border-white/20 py-1"
+              >
                 <dt>{tanggalIndonesia(day)}</dt>
                 <dd>{formatRupiah(net)}</dd>
               </div>

@@ -14,7 +14,7 @@ export default async function Page() {
     ),
   ]);
   return (
-    <section className="brutal-card bg-white p-5">
+    <section className="mx-auto max-w-4xl">
       <h1 className="font-heading text-3xl font-bold">Etalase WhatsApp</h1>
       <StoreForm profile={profile.rows[0]} menus={menus.rows} />
     </section>

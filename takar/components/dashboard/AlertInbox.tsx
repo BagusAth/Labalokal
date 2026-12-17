@@ -42,11 +42,8 @@ export function AlertInbox({ alerts }: { alerts: AlertTampil[] }) {
   // Menu yang sehat seharusnya diam. Tidak ada alert = kabar baik, bukan layar kosong.
   if (tampil.length === 0) {
     return (
-      <div className="brutal-border-2 bg-cream p-6">
-        <p className="font-heading text-lg font-bold">Tidak ada yang perlu kamu kejar hari ini.</p>
-        <p className="mt-1 text-sm text-ink/70">
-          Semua menu masih di jalurnya. LabaLokal hanya memanggilmu kalau ada yang bergerak.
-        </p>
+      <div className="rounded-lg border border-ink/15 bg-white px-5 py-4">
+        <p className="text-sm text-ink/70">Tidak ada peringatan baru.</p>
       </div>
     );
   }

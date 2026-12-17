@@ -1,19 +1,30 @@
 "use client";
 
 import Image from "next/image";
+import {
+  House,
+  BookOpen,
+  Store,
+  Utensils,
+  CirclePlus,
+  ReceiptText,
+  SlidersHorizontal,
+  Settings,
+  MapPin,
+} from "lucide-react";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  ["Beranda", "/dashboard"],
-  ["Buku kas", "/dashboard/kas"],
-  ["Etalase", "/dashboard/etalase"],
-  ["Daftar Menu", "/dashboard/menu"],
-  ["Tambah Menu", "/dashboard/menu/tambah"],
-  ["Catat Nota Belanja", "/dashboard/belanja"],
-  ["Coba Perubahan Harga", "/dashboard/simulator"],
-  ["Pengaturan Warung", "/dashboard/pengaturan"],
+  ["Beranda", "/dashboard", House],
+  ["Buku kas", "/dashboard/kas", BookOpen],
+  ["Etalase", "/dashboard/etalase", Store],
+  ["Daftar Menu", "/dashboard/menu", Utensils],
+  ["Tambah Menu", "/dashboard/menu/tambah", CirclePlus],
+  ["Catat Nota Belanja", "/dashboard/belanja", ReceiptText],
+  ["Coba Perubahan Harga", "/dashboard/simulator", SlidersHorizontal],
+  ["Pengaturan Warung", "/dashboard/pengaturan", Settings],
 ] as const;
 
 function isActiveRoute(pathname: string, href: string) {
@@ -48,68 +59,57 @@ export function DashboardSidebar({
   const pathname = usePathname();
 
   return (
-    <aside className="hidden md:flex w-64 lg:w-72 shrink-0 flex-col justify-between border-r-[3px] border-ink bg-cream p-5 sticky top-0 h-screen overflow-y-auto">
-      <div>
-        <Link
-          href="/dashboard"
-          className="relative mb-6 block rotate-[-1deg] bg-warning-yellow p-4 brutal-border shadow-[4px_4px_0_#111]"
-        >
-          <span className="absolute right-[-8px] top-[-12px] rotate-6 bg-critical-red px-2 py-0.5 font-mono text-[10px] font-bold text-white brutal-border-2">
-            HARGA TERBARU
-          </span>
-          <div className="flex items-center gap-2">
-            <Image width={914} height={180} src="/logo.png" alt="LabaLokal" className="h-auto w-full max-w-48" />
-          </div>
-        </Link>
-
-        <div className="mb-6 bg-white p-2.5 font-mono text-xs font-bold brutal-border-2 shadow-[2px_2px_0_#111]">
-          <div>
+    <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col overflow-y-auto border-r border-ink/15 bg-white px-4 py-6 md:flex lg:w-64">
+      <Link href="/dashboard" className="mb-7 block px-3 py-2">
+        <Image
+          width={914}
+          height={180}
+          src="/logo.png"
+          alt="LabaLokal"
+          className="h-auto w-36"
+        />
+      </Link>
+      <nav className="grid gap-1" aria-label="Navigasi utama">
+        {links.map(([label, href, Icon]) => {
+          const active = isActiveRoute(pathname, href);
+          return (
+            <Link
+              key={href}
+              href={href}
+              prefetch={false}
+              data-tour={
+                href === "/dashboard/pengaturan" ? "nav-settings" : undefined
+              }
+              aria-current={active ? "page" : undefined}
+              className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold transition-colors ${active ? "bg-accent-green text-white" : "text-ink/80 hover:bg-cream"}`}
+            >
+              <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+              {label}
+              {label === "Beranda" && criticalCount > 0 && (
+                <span className="ms-auto rounded bg-warning-yellow px-1.5 text-xs text-ink">
+                  {criticalCount}
+                </span>
+              )}
+              {label === "Daftar Menu" && (
+                <span className="ms-auto tabular-nums">{menuCount}</span>
+              )}
+            </Link>
+          );
+        })}
+      </nav>
+      <div className="mt-auto pt-8">
+        <div className="rounded-lg bg-cream p-4">
+          <p className="break-words font-heading font-bold">{businessName}</p>
+          <p className="mt-1 flex items-center gap-1.5 text-sm">
+            <MapPin size={15} aria-hidden="true" />
             {regionName}
-            <div className="font-normal text-ink/60">
-              Harga pasar: {priceDateText ?? "belum tersedia"}{priceStale ? " — perlu diperbarui" : ""}
-            </div>
-            <div className="font-normal text-ink/60">
-              Diperbarui: {lastSyncText}
-            </div>
+          </p>
+          <div className="mt-3 border-t border-ink/15 pt-3 text-xs leading-relaxed text-ink/70">
+            Harga pasar {priceDateText ?? "belum tersedia"}
+            {priceStale && " · perlu diperbarui"}
+            <br />
+            Diperbarui {lastSyncText}
           </div>
-        </div>
-
-        <nav className="space-y-2.5" aria-label="Navigasi utama">
-          {links.map(([label, href]) => {
-            const active = isActiveRoute(pathname, href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                data-tour={href === "/dashboard/pengaturan" ? "nav-settings" : undefined}
-                prefetch={false}
-                aria-current={active ? "page" : undefined}
-                className={`flex w-full items-center gap-3 px-4 py-3 font-heading font-bold brutal-border-2 transition hover:-translate-y-0.5 hover:bg-white hover:shadow-[4px_4px_0_#111] ${active ? "bg-white shadow-[4px_4px_0_#111]" : ""}`}
-              >
-                <span>{label}</span>
-                {label === "Beranda" && criticalCount > 0 && (
-                  <span className="ml-auto bg-critical-red px-1.5 text-xs text-white border border-ink">
-                    {criticalCount}
-                  </span>
-                )}
-                {label === "Daftar Menu" && (
-                  <span className="ml-auto bg-cream-surface px-1.5 text-xs border border-ink">
-                    {menuCount}
-                  </span>
-                )}
-              </Link>
-            );
-          })}
-        </nav>
-      </div>
-
-      <div className="mt-6 border-t-2 border-ink pt-4">
-        <div className="relative bg-cream-surface p-3 brutal-border-2 shadow-[2px_2px_0_#111]">
-          <span className="absolute right-2 top-[-12px] bg-accent-green px-1.5 py-0.5 font-mono text-[10px] font-bold text-white border border-ink">
-            WARUNGMU
-          </span>
-          <p className="font-heading text-sm font-bold">{businessName}</p>
-          <p className="font-mono text-xs text-ink/70">{regionName}</p>
         </div>
       </div>
     </aside>
