@@ -74,7 +74,7 @@ export async function HargaLokasi({ menu, regionId, pilihan, komisi }: {
             {wilayah.map((r) => <option key={r.id} value={r.id}>{r.name}{r.id === regionId ? " (warungmu)" : ""}</option>)}
           </select>
         </label>
-        <button className="brutal-btn bg-warning-yellow px-5 py-3 text-sm font-bold">Hitung harga</button>
+        <button className="action-primary">Hitung harga</button>
       </form>
       <div className="border-l-4 border-accent-green bg-cream px-4 py-4">
         <h3 className="font-heading font-bold">Saran untuk {kota.name}</h3>

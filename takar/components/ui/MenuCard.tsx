@@ -31,7 +31,7 @@ export function MenuCard({ menu, heading: Heading = "h3" }: { menu: Menu; headin
         aria-label={`Untung ${menu.profitRate} dari tiap seratus rupiah penjualan`}
       >
         <div
-          className="h-full bg-ink"
+          className="h-full bg-accent-green"
           style={{ width: `${Math.max(0, Math.min(100, menu.profitRate))}%` }}
         />
       </div>
@@ -46,7 +46,7 @@ export function MenuCard({ menu, heading: Heading = "h3" }: { menu: Menu; headin
                 ? "text-accent-green"
                 : menu.status === "diistirahatkan"
                   ? "text-ink/60"
-                  : "text-critical-red"
+                  : menu.status === "tipis" ? "text-warning-ink" : "text-critical-red"
             }`}
           >
             {formatRupiah(menu.profit)}

@@ -43,7 +43,7 @@ export function MenuDeleteAction({ menuId, menuName }: { menuId: string; menuNam
               setDeleting(false);
             }
           }}
-          className="brutal-btn min-h-11 bg-critical-red px-3 py-2 text-xs font-bold text-white disabled:opacity-50"
+          className="action-danger"
         >
           {deleting ? "Menghapus..." : "Ya, hapus permanen"}
         </button>

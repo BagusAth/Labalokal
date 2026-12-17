@@ -191,7 +191,7 @@ export default function SettingsPage() {
             data-tour="settings-save"
             type="submit"
             disabled={saving}
-            className="brutal-btn bg-ink px-6 py-3 font-heading font-extrabold text-cream disabled:opacity-50"
+            className="action-primary"
           >
             {saving
               ? "Menyimpan..."

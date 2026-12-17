@@ -26,7 +26,7 @@ export default async function MenuPage() {
         </div>
         <Link
           href="/dashboard/menu/tambah"
-          className="brutal-btn bg-warning-yellow px-5 py-2.5 font-heading text-sm font-extrabold"
+          className="action-primary"
         >
           + Tambah Menu Baru
         </Link>

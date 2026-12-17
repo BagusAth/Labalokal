@@ -214,7 +214,7 @@ export function MenuForm({
 
       <form onSubmit={handleSubmit} className="relative space-y-6 bg-cream-surface p-6 sm:p-8 brutal-card">
         <div className="grid gap-4 sm:grid-cols-2">
-          <label data-tour="menu-name" className="font-heading text-sm font-bold">Nama menu<input required placeholder="Contoh: Soto Ayam Semarang" value={name} onChange={(event) => setName(event.target.value)} className="mt-1 w-full bg-white p-3 font-mono brutal-border-2 focus:bg-warning-yellow/10" /></label>
+          <label data-tour="menu-name" className="font-heading text-sm font-bold">Nama menu<input required placeholder="Contoh: Soto Ayam Semarang" value={name} onChange={(event) => setName(event.target.value)} className="mt-1 w-full bg-white p-3 font-mono brutal-border-2 focus:bg-brand-tint" /></label>
           <label data-tour="menu-price" className="font-heading text-sm font-bold">
             Harga jual ke pembeli
             <RupiahInput
@@ -223,10 +223,10 @@ export function MenuForm({
               value={sellPrice}
               onValueChange={setSellPrice}
               wrapperClassName="mt-1"
-              className="bg-white p-3 font-mono brutal-border-2 focus:bg-warning-yellow/10"
+              className="bg-white p-3 font-mono brutal-border-2 focus:bg-brand-tint"
             />
           </label>
-          <label data-tour="menu-yield" className="font-heading text-sm font-bold">Sekali masak jadi berapa porsi?<input required name="batchYield" type="number" inputMode="numeric" min="1" step="1" value={batchYield} onChange={(event) => setBatchYield(event.target.value === "" ? "" : Number(event.target.value))} className="mt-1 w-full bg-white p-3 font-mono brutal-border-2 focus:bg-warning-yellow/10" /></label>
+          <label data-tour="menu-yield" className="font-heading text-sm font-bold">Sekali masak jadi berapa porsi?<input required name="batchYield" type="number" inputMode="numeric" min="1" step="1" value={batchYield} onChange={(event) => setBatchYield(event.target.value === "" ? "" : Number(event.target.value))} className="mt-1 w-full bg-white p-3 font-mono brutal-border-2 focus:bg-brand-tint" /></label>
           <label className="font-heading text-sm font-bold">
             Perkiraan porsi terjual per minggu (opsional)
             <input type="number" min="0" value={weeklyVolume}
@@ -251,12 +251,12 @@ export function MenuForm({
           <BiayaTambahanForm rows={costRows} errors={costErrors} onChange={setCostRows} />
         </div>
 
-        <div className="flex justify-between gap-3 bg-ink p-4 font-mono text-sm text-white brutal-card"><span>Modal sementara per porsi</span><strong className="text-lg text-bright-green">{formatRupiah(Math.round(modalBahan + totalBiaya))}</strong></div>
+        <div className="flex justify-between gap-3 bg-brand-green p-4 font-mono text-sm text-white brutal-card"><span>Modal sementara per porsi</span><strong className="text-lg text-bright-green">{formatRupiah(Math.round(modalBahan + totalBiaya))}</strong></div>
         {formError && <div role="alert" className="bg-critical-red/10 p-3 text-sm font-bold text-critical-red brutal-border-2">{formError}</div>}
         {saved && <div className="bg-bright-green p-3 text-center text-sm font-bold brutal-border-2">Menu dan resep sudah tersimpan.</div>}
 
         <div className="flex flex-col gap-3 sm:flex-row">
-          <button data-tour="menu-save" type="submit" disabled={loading || saved} className="brutal-btn flex-1 bg-critical-red px-6 py-3.5 font-heading font-extrabold text-white disabled:opacity-50">
+          <button data-tour="menu-save" type="submit" disabled={loading || saved} className="action-primary flex-1">
             {loading
               ? "Menyimpan..."
               : saved
@@ -267,7 +267,7 @@ export function MenuForm({
                     ? "Simpan menu dan lanjut catat belanja"
                     : "Simpan menu baru"}
           </button>
-          <Link href="/dashboard" className="brutal-btn bg-white px-6 py-3.5 text-center font-heading font-bold">
+          <Link href="/dashboard" className="action-secondary text-center">
             {turAktif ? "Isi nanti" : "Batal"}
           </Link>
         </div>

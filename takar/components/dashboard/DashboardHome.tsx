@@ -107,7 +107,7 @@ export function DashboardHome({
           action={activeCount > 0 &&
             <Link
               href="/dashboard/menu/tambah"
-              className="brutal-btn bg-warning-yellow px-4 py-2 text-xs font-heading font-bold"
+              className="action-primary"
             >
               + Tambah Menu Baru
             </Link>
@@ -126,7 +126,7 @@ export function DashboardHome({
               </p>
               <Link
                 href="/dashboard/menu/tambah"
-                className="brutal-btn mt-4 inline-block bg-warning-yellow px-5 py-3 text-sm font-bold"
+                className="action-primary mt-4"
               >
                 Tambah Menu Pertama
               </Link>

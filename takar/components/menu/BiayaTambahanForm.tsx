@@ -161,7 +161,7 @@ export function BiayaTambahanForm({ rows, errors, onChange }: Props) {
                   <button
                     type="button"
                     onClick={() => ubah(index, { mode: "grosir" })}
-                    className={`p-3 text-left text-xs brutal-border-2 ${row.mode === "grosir" ? "bg-warning-yellow" : "bg-white"}`}
+                    className={`p-3 text-left text-xs brutal-border-2 ${row.mode === "grosir" ? "bg-brand-tint text-brand-green border-accent-green" : "bg-white"}`}
                   >
                     <strong className="block font-heading text-sm">Harga satu pak / grosir</strong>
                     LabaLokal membagi harga dengan jumlah isinya.
@@ -169,7 +169,7 @@ export function BiayaTambahanForm({ rows, errors, onChange }: Props) {
                   <button
                     type="button"
                     onClick={() => ubah(index, { mode: "per_porsi" })}
-                    className={`p-3 text-left text-xs brutal-border-2 ${row.mode === "per_porsi" ? "bg-warning-yellow" : "bg-white"}`}
+                    className={`p-3 text-left text-xs brutal-border-2 ${row.mode === "per_porsi" ? "bg-brand-tint text-brand-green border-accent-green" : "bg-white"}`}
                   >
                     <strong className="block font-heading text-sm">Sudah tahu per porsi</strong>
                     Untuk biaya yang sudah pernah kamu hitung.
@@ -245,7 +245,7 @@ export function BiayaTambahanForm({ rows, errors, onChange }: Props) {
                 </label>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-2 bg-ink p-3 font-mono text-xs text-white brutal-border-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-brand-green p-3 font-mono text-xs text-white brutal-border-2">
                 <span>Biaya ini untuk satu porsi</span>
                 <strong className="text-base text-bright-green">
                   {hasil === null ? "Lengkapi harga dan isi" : formatRupiah(Math.round(hasil))}
@@ -265,14 +265,14 @@ export function BiayaTambahanForm({ rows, errors, onChange }: Props) {
         <button
           type="button"
           onClick={() => tambah("grosir")}
-          className="brutal-btn bg-warning-yellow px-4 py-2.5 font-heading text-sm font-extrabold"
+          className="action-secondary"
         >
           + Tambah kemasan grosir
         </button>
         <button
           type="button"
           onClick={() => tambah("per_porsi")}
-          className="brutal-btn bg-white px-4 py-2.5 font-heading text-sm font-bold"
+          className="action-secondary"
         >
           + Tambah biaya per porsi
         </button>

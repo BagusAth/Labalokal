@@ -1,15 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f5ed;
-  --foreground: #111111;
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --brand-green: #174c42;
+  --brand-tint: #eaf4ee;
+  --border-subtle: #d4d8ce;
   --cream: #f6f5ed;
   --cream-surface: #fbfaf4;
   --ink: #111111;
   --accent-green: #176653;
   --bright-green: #76c9a3;
   --warning-yellow: #f3c957;
-  --critical-red: #d62828;
+  --critical-red: #ad322c;
+  --warning-ink: #815506;
+  --danger-on-dark: #ffb7ac;
   --warung-brown: #4a3728;
 }
 
@@ -23,6 +28,10 @@
   --color-bright-green: var(--bright-green);
   --color-warning-yellow: var(--warning-yellow);
   --color-critical-red: var(--critical-red);
+  --color-brand-green: var(--brand-green);
+  --color-brand-tint: var(--brand-tint);
+  --color-warning-ink: var(--warning-ink);
+  --color-danger-on-dark: var(--danger-on-dark);
   --color-warung-brown: var(--warung-brown);
   --font-sans: var(--font-inter);
   --font-heading: var(--font-space-grotesk);
@@ -40,17 +49,15 @@ body {
   border-radius: .4rem;
 }
 .brutal-card {
-  border: 1px solid #d4d8ce;
+  border: 1px solid var(--border-subtle);
   border-radius: .9rem;
   box-shadow: 0 2px 4px #20392a0a;
 }
 a.brutal-card:hover { border-color: var(--accent-green); }
-.brutal-btn, .action-primary, .action-secondary {
+.action-primary, .action-secondary, .action-danger {
   border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
   border-radius: .55rem;
   cursor: pointer;
-}
-.action-primary, .action-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -60,24 +67,26 @@ a.brutal-card:hover { border-color: var(--accent-green); }
   font-size: .875rem;
   font-weight: 650;
 }
+.action-danger { color: white; background: var(--critical-red); border-color: var(--critical-red); }
 .action-primary { background: var(--accent-green); color: white; border-color: var(--accent-green); }
 .action-secondary { background: white; color: var(--accent-green); }
-.action-primary:hover:enabled, a.action-primary:hover { background: #114d3e; }
-.action-secondary:hover, .quantity-control button:hover:enabled { background: #e7efe9; }
+.action-primary:hover:enabled, a.action-primary:hover { background: var(--brand-green); }
+.action-secondary:hover:enabled, a.action-secondary:hover, .quantity-control button:hover:enabled { background: var(--brand-tint); }
+.action-danger:hover:enabled { background: color-mix(in srgb, var(--critical-red) 85%, var(--ink)); }
 button:disabled { cursor: default; }
-.action-primary:disabled { background: #e1e5df; border-color: #d3d9cf; color: #515b55; }
-:focus-visible { outline: 3px solid #1479a0; outline-offset: 3px; }
-input[type="checkbox"] { accent-color: var(--accent-green); }
+.action-primary:disabled, .action-danger:disabled, .action-secondary:disabled { background: #e1e5df; border-color: #d3d9cf; color: #515b55; }
+:focus-visible { outline: 3px solid var(--accent-green); outline-offset: 3px; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-green); }
 .cash-sheet, .store-sign {
-  background: #184f40;
+  background: var(--brand-green);
   color: white;
   border-radius: .95rem;
   padding: clamp(1.25rem, 3vw, 2rem);
 }
 .store-sign {
   border-top: .7rem solid transparent;
-  background: linear-gradient(#184f40,#184f40) padding-box,
-    repeating-linear-gradient(90deg,#f1c85d 0 1.65rem,#236a51 1.65rem 3.3rem) border-box;
+  background: linear-gradient(var(--brand-green),var(--brand-green)) padding-box,
+    repeating-linear-gradient(90deg,var(--warning-yellow) 0 1.65rem,var(--accent-green) 1.65rem 3.3rem) border-box;
 }
 .quantity-control {
   display: inline-flex;

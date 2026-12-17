@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import Link from "next/link";
 
 interface MobileHeaderProps {
@@ -16,27 +17,17 @@ export function MobileHeader({
 }: MobileHeaderProps) {
   return (
     <header className="sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-ink/15 bg-white px-4 py-2.5 md:hidden">
-      <Link
-        href="/dashboard"
-        prefetch={false}
-        className="flex items-center gap-2"
-      >
-        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-accent-green text-xl font-heading font-black text-white">
-          L
-        </span>
-        <span>
-          <strong className="block font-heading text-2xl leading-none">
-            LabaLokal
-          </strong>
-          {/* Jangan mengaku "hari ini" tanpa memeriksa tanggalnya. */}
-          <small className="block pt-1 text-[10px] leading-tight text-ink/70">
-            {regionName ?? "Warungmu"} ·{" "}
-            {hargaTanggal
-              ? `Harga ${hargaTanggal}${hargaBasi ? " · perlu diperbarui" : ""}`
-              : "Harga belum masuk"}
-          </small>
-        </span>
-      </Link>
+      <div className="min-w-0">
+        <Link href="/dashboard" prefetch={false} className="inline-block max-w-full align-top">
+          <BrandLogo />
+        </Link>
+        <small className="mt-1 block text-[10px] leading-tight text-ink/70">
+          {regionName ?? "Warungmu"} ·{" "}
+          {hargaTanggal
+            ? `Harga ${hargaTanggal}${hargaBasi ? " · perlu diperbarui" : ""}`
+            : "Harga belum masuk"}
+        </small>
+      </div>
       <Link
         href="/dashboard/belanja"
         prefetch={false}

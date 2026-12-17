@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 
 import { Suspense, useState, type FormEvent } from "react";
 import { FunctionsHttpError } from "@supabase/supabase-js";
@@ -84,7 +84,7 @@ function LoginContent() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-cream p-4">
       <section className="w-full max-w-md bg-white p-6 brutal-card sm:p-8">
-        <Image width={914} height={180} src="/logo.png" alt="LabaLokal" className="h-auto w-full max-w-64" />
+        <BrandLogo />
         <h1 className="mt-6 font-heading text-3xl font-bold">
           {mode === "masuk" ? "Masuk ke warung" : "Buat akun warung"}
         </h1>
@@ -124,7 +124,7 @@ function LoginContent() {
           <button
             type="submit"
             disabled={pending}
-            className="brutal-btn min-h-11 w-full bg-ink px-5 py-3 font-heading font-extrabold text-cream disabled:opacity-60"
+            className="action-primary w-full"
           >
             {pending ? "Memeriksa…" : mode === "masuk" ? "Masuk" : "Daftar"}
           </button>

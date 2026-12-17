@@ -43,13 +43,13 @@ export default async function MenuDetailPage({
         <div className="flex items-center gap-2">
           <Link
             href="/dashboard"
-            className="brutal-btn bg-white px-3 py-1.5 font-mono text-xs font-bold"
+            className="action-secondary"
           >
             Kembali ke Beranda
           </Link>
           <Link
             href={`/dashboard/menu/${id}/edit`}
-            className="brutal-btn bg-warning-yellow px-3 py-1.5 font-mono text-xs font-bold"
+            className="action-secondary"
           >
             Ubah Resep dan Porsi
           </Link>
@@ -87,7 +87,7 @@ export default async function MenuDetailPage({
                 status === "rugi"
                   ? "text-critical-red"
                   : status === "tipis"
-                    ? "text-critical-red"
+                    ? "text-warning-ink"
                     : "text-accent-green"
               }`}
             >
@@ -165,7 +165,7 @@ export default async function MenuDetailPage({
                 <div
                   key={item.name}
                   className={`flex flex-col justify-between gap-2 p-3 brutal-border-2 sm:flex-row ${
-                    index === 0 ? "bg-critical-red/10" : item.source === "PERKIRAAN" ? "bg-cream" : "bg-white"
+                    index === 0 ? "bg-brand-tint" : item.source === "PERKIRAAN" ? "bg-cream" : "bg-white"
                   }`}
                 >
                   <div>
@@ -202,7 +202,7 @@ export default async function MenuDetailPage({
 
           <div className="mt-4 flex flex-wrap justify-between gap-2 border-t-2 border-ink pt-3 font-mono font-bold">
             <span>TOTAL MODAL SEKARANG:</span>
-            <span className="text-critical-red text-lg">
+            <span className="text-brand-green text-lg">
               {formatRupiah(modal)}
             </span>
           </div>
@@ -301,7 +301,7 @@ function DynamicProfitHistory({
             {/* Connecting Polyline */}
             <polyline
               fill="none"
-              stroke="#111"
+              stroke="var(--brand-green)"
               strokeWidth="4"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -323,7 +323,7 @@ function DynamicProfitHistory({
                   cy={p.y}
                   r={isLast ? 7 : 5}
                   fill="var(--accent-green)"
-                  stroke="#111"
+                  stroke="var(--brand-green)"
                   strokeWidth={isLast ? 3 : 2}
                 />
               );

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Inter,
   Space_Grotesk,
@@ -20,6 +20,8 @@ const spaceMono = Space_Mono({
   subsets: ["latin"],
   weight: ["400", "700"],
 });
+export const viewport: Viewport = { themeColor: "#174c42" };
+
 export const metadata: Metadata = {
   title: "LabaLokal | Harga jual per kota",
   description: "Hitung modal resep dan tentukan harga jual berdasarkan harga bahan di kotamu.",

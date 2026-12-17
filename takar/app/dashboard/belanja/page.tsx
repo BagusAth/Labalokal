@@ -501,7 +501,7 @@ export default function BelanjaPage() {
           </div>
           <button
             onClick={fetchHistory}
-            className="brutal-btn bg-cream px-3 py-1.5 font-mono text-xs font-bold"
+            className="action-secondary"
           >
             Muat Ulang
           </button>

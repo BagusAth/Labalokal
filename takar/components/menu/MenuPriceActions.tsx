@@ -67,13 +67,13 @@ export function MenuPriceActions({
           type="button"
           disabled={loading || updated}
           onClick={handleApplyPrice}
-          className="brutal-btn flex-1 bg-bright-green px-4 py-3 text-sm font-heading font-extrabold text-ink disabled:opacity-50"
+          className="action-primary flex-1"
         >
           {loading ? "Menyimpan..." : updated ? `Sudah Pakai ${formatRupiah(suggestedPrice)}` : "Gunakan Harga Ini"}
         </button>
         <Link
           href={`/dashboard/simulator?menuId=${menuId}&price=${suggestedPrice}`}
-          className="brutal-btn flex items-center justify-center bg-warning-yellow px-4 py-3 text-xs font-heading font-bold text-ink text-center"
+          className="action-secondary text-center"
         >
           Coba Perubahan Harga
         </Link>

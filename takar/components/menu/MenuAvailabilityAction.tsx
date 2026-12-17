@@ -38,7 +38,7 @@ export function MenuAvailabilityAction({
         type="button"
         disabled={pending}
         onClick={toggle}
-        className="brutal-btn min-h-11 bg-white px-3 py-1.5 font-mono text-xs font-bold disabled:opacity-60"
+        className="action-secondary"
       >
         {pending
           ? "Menyimpan…"

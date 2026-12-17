@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import {
   House,
   BookOpen,
@@ -61,13 +61,7 @@ export function DashboardSidebar({
   return (
     <aside aria-label="Navigasi dan profil warung" className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col overflow-y-auto border-r border-ink/15 bg-white px-4 py-6 md:flex lg:w-64">
       <Link href="/dashboard" className="mb-7 block px-3 py-2">
-        <Image
-          width={914}
-          height={180}
-          src="/logo.png"
-          alt="LabaLokal"
-          className="h-auto w-36"
-        />
+        <BrandLogo />
       </Link>
       <nav className="grid gap-1" aria-label="Navigasi utama">
         {links.map(([label, href, Icon]) => {

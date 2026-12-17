@@ -79,7 +79,7 @@ export function BahanCombobox({
         aria-autocomplete="list"
         autoComplete="off"
         placeholder={placeholder}
-        className="mt-1 w-full bg-white p-3 font-heading text-sm brutal-border-2 focus:bg-warning-yellow/10"
+        className="mt-1 w-full bg-white p-3 font-heading text-sm brutal-border-2 focus:bg-brand-tint"
       />
       {hasilTerbuka && (
         <div

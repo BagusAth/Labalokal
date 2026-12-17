@@ -13,11 +13,11 @@ import { useState } from "react";
 import Link from "next/link";
 import type { AlertTampil } from "@/lib/services/alerts";
 
-const LABEL: Record<AlertTampil["keparahan"], string> = {
-  critical: "PERLU SEKARANG",
-  warning: "PERLU DICEK",
-  info: "SEKADAR TAHU",
-};
+const SEVERITY = {
+  critical: { label: "PERLU SEKARANG", color: "bg-critical-red text-white" },
+  warning: { label: "PERLU DICEK", color: "bg-warning-yellow text-ink" },
+  info: { label: "SEKADAR TAHU", color: "bg-brand-tint text-brand-green" },
+} satisfies Record<AlertTampil["keparahan"], { label: string; color: string }>;
 
 export function AlertInbox({ alerts }: { alerts: AlertTampil[] }) {
   const [dibaca, setDibaca] = useState<Set<string>>(new Set());
@@ -54,8 +54,8 @@ export function AlertInbox({ alerts }: { alerts: AlertTampil[] }) {
         <article key={a.id} className="brutal-card bg-white p-5">
           <div className="flex flex-wrap items-center gap-2">
             {/* FR-22: label teks, bukan hanya warna */}
-            <span className="bg-ink px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-cream">
-              {LABEL[a.keparahan]}
+            <span className={`px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider ${SEVERITY[a.keparahan].color}`}>
+              {SEVERITY[a.keparahan].label}
             </span>
             <span className="font-mono text-xs text-ink/60">
               {a.sudahBerapaHari > 1
@@ -83,7 +83,7 @@ export function AlertInbox({ alerts }: { alerts: AlertTampil[] }) {
             {a.menuItemId && (
               <Link
                 href={`/dashboard/menu/${a.menuItemId}`}
-                className="brutal-btn bg-warning-yellow px-4 py-2 text-xs font-heading font-bold"
+                className="action-secondary"
               >
                 Lihat rincian menu
               </Link>
@@ -91,7 +91,7 @@ export function AlertInbox({ alerts }: { alerts: AlertTampil[] }) {
             <button
               onClick={() => tandai(a.id)}
               disabled={sibuk === a.id}
-              className="brutal-btn bg-cream px-4 py-2 text-xs font-heading font-bold disabled:opacity-50"
+              className="action-secondary"
             >
               {sibuk === a.id ? "Menyimpan…" : "Sudah saya baca"}
             </button>

@@ -42,7 +42,7 @@ export function MenuList({ menus }: MenuListProps) {
             onClick={() => setActive(filter.status)}
             className={`px-4 py-2 font-heading text-xs font-bold brutal-border-2 transition-all ${
               active === filter.status
-                ? "bg-ink text-cream shadow-[2px_2px_0_#111]"
+                ? "bg-accent-green text-white"
                 : "bg-white hover:bg-cream"
             }`}
           >

@@ -238,7 +238,7 @@ export function FormKas({
           </label>
           <button
             disabled={!confirmed}
-            className="brutal-btn bg-warning-yellow p-3 font-bold disabled:opacity-50"
+            className="action-primary"
           >
             {busy ? "Memproses…" : "Simpan transaksi"}
           </button>

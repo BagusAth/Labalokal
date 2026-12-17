@@ -24,7 +24,7 @@ function UnitButtons({ value, options, onChange }: { value: Satuan; options: Sat
           key={unit}
           type="button"
           onClick={() => onChange(unit)}
-          className={`px-2 py-1 font-mono text-xs brutal-border-2 ${value === unit ? "bg-ink text-white" : "bg-white"}`}
+          className={`px-2 py-1 font-mono text-xs brutal-border-2 ${value === unit ? "bg-accent-green text-white" : "bg-white"}`}
         >
           {unit}
         </button>
@@ -108,11 +108,11 @@ export function KartuBahan({ row, index, batchYield, error, onChange, onRemove }
       <div>
         <p className="mb-2 text-xs font-bold">Bagaimana bahan ini dipakai?</p>
         <div className="grid gap-2 sm:grid-cols-2">
-          <button type="button" onClick={() => pilihCara("per_masak")} className={`p-2 text-left text-xs brutal-border-2 ${row.pemakaian.cara === "per_masak" ? "bg-warning-yellow" : "bg-white"}`}>
+          <button type="button" onClick={() => pilihCara("per_masak")} className={`p-2 text-left text-xs brutal-border-2 ${row.pemakaian.cara === "per_masak" ? "bg-brand-tint text-brand-green border-accent-green" : "bg-white"}`}>
             <strong className="block font-heading">Habis sekali masak</strong>
             Contoh: ayam 2 kg untuk satu panci
           </button>
-          <button type="button" onClick={() => pilihCara("per_kemasan")} className={`p-2 text-left text-xs brutal-border-2 ${row.pemakaian.cara === "per_kemasan" ? "bg-warning-yellow" : "bg-white"}`}>
+          <button type="button" onClick={() => pilihCara("per_kemasan")} className={`p-2 text-left text-xs brutal-border-2 ${row.pemakaian.cara === "per_kemasan" ? "bg-brand-tint text-brand-green border-accent-green" : "bg-white"}`}>
             <strong className="block font-heading">Satu kemasan untuk beberapa porsi</strong>
             Contoh: sebotol saus cukup 25 porsi
           </button>
@@ -126,7 +126,7 @@ export function KartuBahan({ row, index, batchYield, error, onChange, onRemove }
             {([[
               "kg", "Berat (kg/gram)"
             ], ["liter", "Cairan (liter/ml)"], ["pcs", "Satuan buah"]] as Array<[SatuanDasar, string]>).map(([dasar, label]) => (
-              <button key={dasar} type="button" onClick={() => gantiSatuanDasar(dasar)} className={`px-2 py-1 text-xs font-bold brutal-border-2 ${row.satuanDasar === dasar ? "bg-ink text-white" : "bg-white"}`}>
+              <button key={dasar} type="button" onClick={() => gantiSatuanDasar(dasar)} className={`px-2 py-1 text-xs font-bold brutal-border-2 ${row.satuanDasar === dasar ? "bg-accent-green text-white" : "bg-white"}`}>
                 {label}
               </button>
             ))}
@@ -231,7 +231,7 @@ export function KartuBahan({ row, index, batchYield, error, onChange, onRemove }
         </p>
       ) : null}
 
-      <div className="flex flex-wrap justify-between gap-2 bg-ink p-3 font-mono text-xs text-white brutal-border-2">
+      <div className="flex flex-wrap justify-between gap-2 bg-brand-green p-3 font-mono text-xs text-white brutal-border-2">
         <span>Modal bahan ini per porsi</span>
         <strong className="text-bright-green">{modal === null ? "Belum bisa dihitung" : formatRupiah(modal)}</strong>
       </div>

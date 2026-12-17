@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import Link from "next/link";
 import { useState } from "react";
 import { hitungHargaLokasi, hitungHargaPesanAntar, KOMISI_MAKS } from "@/lib/calculations/harga-lokasi";
@@ -38,7 +38,7 @@ export default function Demo() {
   return (
     <main className="mx-auto max-w-5xl px-4 pb-12 sm:px-8">
       <header className="flex items-center justify-between gap-3 border-b border-ink/15 py-4">
-        <Image src="/logo.png" width={914} height={180} alt="LabaLokal" className="h-auto w-32 sm:w-40" />
+        <BrandLogo />
         <Link className="action-secondary" href="/login">Masuk ke warung</Link>
       </header>
       <div className="py-7 sm:py-10">
@@ -55,7 +55,7 @@ export default function Demo() {
             <legend className="mb-2 font-semibold">Kota belanja</legend>
             <div className="grid grid-cols-2 gap-2">
               {cities.map((item) => (
-                <label key={item.name} className={`rounded-lg border p-3 cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-green ${city === item ? "border-accent-green bg-[#eaf4ee]" : "border-ink/25"}`}>
+                <label key={item.name} className={`rounded-lg border p-3 cursor-pointer focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-green ${city === item ? "border-accent-green bg-brand-tint" : "border-ink/25"}`}>
                   <input type="radio" name="kota" checked={city === item} onChange={() => setCity(item)} className="mr-2 accent-accent-green" />
                   <span className="font-semibold">{item.name}</span>
                   <span className="mt-1 block text-sm">{formatRupiah(item.price)}/kg</span>

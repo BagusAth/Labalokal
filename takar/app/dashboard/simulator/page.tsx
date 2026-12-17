@@ -190,7 +190,7 @@ function SimulatorContent() {
           </p>
           <Link
             href="/dashboard/menu/tambah"
-            className="brutal-btn mt-5 inline-block bg-warning-yellow px-5 py-3 font-heading text-sm font-extrabold"
+            className="action-primary mt-5"
           >
             Tambah Menu Pertama
           </Link>
@@ -234,7 +234,7 @@ function SimulatorContent() {
             </div>
           </div>
 
-          <div className="money-panel min-w-0 space-y-6 bg-ink p-6 text-cream brutal-card lg:col-span-5">
+          <div className="money-panel min-w-0 space-y-6 bg-brand-green p-6 text-cream brutal-card lg:col-span-5">
             <div className="flex justify-between border-b border-white/20 pb-3 font-mono text-xs">
               <span>Hasil simulasi</span>
               <b
@@ -259,7 +259,7 @@ function SimulatorContent() {
                   healthy
                     ? "text-bright-green"
                     : loss
-                      ? "text-critical-red"
+                      ? "text-danger-on-dark"
                       : "text-warning-yellow"
                 }`}
               >
@@ -281,7 +281,7 @@ function SimulatorContent() {
 
             <Link
               href={`/dashboard/menu/${selectedMenuId}`}
-              className="brutal-btn block w-full bg-white text-center py-2.5 text-xs font-heading font-extrabold text-ink"
+              className="action-secondary w-full text-center"
             >
               Lihat Rincian Menu Ini
             </Link>
@@ -326,7 +326,7 @@ function Slider({
           <strong className="font-heading text-base sm:text-lg block">{label}</strong>
           {subtext && <span className="font-mono text-[11px] text-ink/70">{subtext}</span>}
         </div>
-        <span className="bg-warning-yellow px-2 py-0.5 font-mono text-xs font-bold border border-ink">
+        <span className="bg-brand-tint px-2 py-0.5 font-mono text-xs font-bold text-brand-green brutal-border-2">
           {money ? formatRupiah(value) : `${value >= 0 ? "+" : ""}${value}%`}
         </span>
       </div>
