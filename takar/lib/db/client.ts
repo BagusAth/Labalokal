@@ -16,9 +16,10 @@ export function getDbPool(): Pool | null {
   }
 
   if (!pool) {
+    const ca = process.env.DATABASE_SSL_CA;
     pool = new Pool({
       connectionString,
-      ssl: { rejectUnauthorized: false },
+      ssl: ca ? { ca, rejectUnauthorized: true } : undefined,
       // Batasi koneksi per instance serverless agar lonjakan request tidak
       // menghabiskan slot transaction pooler Supabase lintas-region.
       max: 5,

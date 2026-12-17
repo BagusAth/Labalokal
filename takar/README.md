@@ -111,7 +111,7 @@ Tambahkan seluruh variabel dari `.env.example` melalui Vercel Project Settings. 
 produksi wajib memakai:
 
 - `DATABASE_URL` transaction pooler Supabase pada port `6543`, dengan
-  `uselibpqcompat=true&sslmode=require`
+  sertifikat CA proyek di `DATABASE_SSL_CA`. Saat memakai variabel CA ini, gunakan URL tanpa parameter SSL agar pg memakai sertifikat dari environment.
 - `TAKAR_DEMO_MODE=false`
 - `CRON_SECRET` acak, minimal 16 karakter
 
