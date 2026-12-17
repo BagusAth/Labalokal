@@ -3,18 +3,30 @@
 import Link from "next/link";
 import { useState } from "react";
 import { hitungHargaPesanAntar, KOMISI_MAKS } from "@/lib/calculations/harga-lokasi";
+import { entryAmounts } from "@/lib/kas/ledger";
 import { formatRupiah } from "@/lib/formatRupiah";
 
-export function HargaPesanAntar({ modal, hargaLangsung, menuId, awal = 20 }: { modal: number; hargaLangsung: number; menuId?:string; awal?:number }) {
+interface Props {
+  modal: number;
+  hargaLangsung: number;
+  hargaSekarang: number;
+  menuId: string;
+  awal?: number;
+}
+
+export function HargaPesanAntar({ modal, hargaLangsung, hargaSekarang, menuId, awal = 20 }: Props) {
   const [komisi, setKomisi] = useState(awal);
   const antar = hitungHargaPesanAntar(modal, komisi);
+  const sekarang = entryAmounts({
+    kind: "sale", price: hargaSekarang, cost: modal, quantity: 1, fee: komisi,
+  });
 
   return (
     <div className="my-4">
       <label className="block text-sm font-bold">
         Simulasi komisi aplikasi · {komisi}%
         <input
-          type="range" name="komisi" form={menuId ? "pilih-wilayah" : undefined}
+          type="range" name="komisi" form="pilih-wilayah"
           min={0}
           max={KOMISI_MAKS}
           step={1}
@@ -37,10 +49,14 @@ export function HargaPesanAntar({ modal, hargaLangsung, menuId, awal = 20 }: { m
           <dd className="text-xs">Potongan {formatRupiah(antar.potongan)} · Sisa per porsi {formatRupiah(antar.sisa)}</dd>
         </div>
       </dl>
-      {menuId && <div className="mt-3 flex flex-wrap gap-4 font-bold underline">
+      <p className="mt-3 text-sm" aria-live="polite">
+        Jika harga menu tetap <strong>{formatRupiah(hargaSekarang)}</strong>, sisa per porsi
+        lewat pesan-antar adalah <strong>{formatRupiah(sekarang.margin)}</strong> setelah komisi {komisi}% dan modal di kota ini.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-4 font-bold underline">
         <Link href={`/dashboard/kas?menu=${menuId}&harga=${hargaLangsung}`}>Catat jual langsung</Link>
         <Link href={`/dashboard/kas?menu=${menuId}&harga=${antar.hargaJual}&komisi=${komisi}&kanal=antar`}>Catat jual pesan-antar</Link>
-      </div>}
+      </div>
     </div>
   );
 }

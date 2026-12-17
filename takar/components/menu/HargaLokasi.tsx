@@ -81,7 +81,7 @@ export async function HargaLokasi({ menu, regionId, pilihan, komisi }: {
         <h3 className="font-heading font-bold">Saran untuk {kota.name}</h3>
         {hasil.hargaJual !== null && hasil.modal !== null ? (
           <>
-            <HargaPesanAntar menuId={menu.id} awal={komisi} modal={hasil.modal} hargaLangsung={hasil.hargaJual} />
+            <HargaPesanAntar hargaSekarang={menu.sellPrice} menuId={menu.id} awal={komisi} modal={hasil.modal} hargaLangsung={hasil.hargaJual} />
             <p className="text-sm">Modal {formatRupiah(hasil.modal)} per porsi, target sisa setelah modal dan komisi minimal {hasil.targetPersen}% dari harga jual. Harga dibulatkan ke atas per Rp 500.</p>
             <p className="mt-2 text-xs">PIHPS · {hasil.jumlahPasar} bahan pasar · pengamatan tertua {tanggalIndonesia(hasil.tanggalTerlama)}.</p>
           </>

@@ -14,6 +14,7 @@ export async function updateSession(request: NextRequest) {
   const path = request.nextUrl.pathname;
   if (path === "/demo" || path.startsWith("/toko/")) return NextResponse.next({ request });
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+    if (path === "/") return NextResponse.redirect(new URL("/demo", request.url));
     if (isPublicPath(path)) return NextResponse.next({ request });
     if (path.startsWith("/api/")) return NextResponse.json({error:"Autentikasi belum dikonfigurasi."},{status:503});
     return NextResponse.redirect(new URL("/login",request.url));
@@ -42,6 +43,7 @@ export async function updateSession(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   if (!claims && !isPublicPath(pathname)) {
+    if (pathname === "/") return NextResponse.redirect(new URL("/demo", request.url));
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: "Silakan masuk terlebih dahulu." }, { status: 401 });
     }
