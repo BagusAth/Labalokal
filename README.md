@@ -20,6 +20,7 @@ Geser komisi aplikasi (0–35%) untuk membandingkan harga jual langsung dan pesa
 | **Bahan apa saja** | Ketik bahan pasar atau bahan sendiri seperti saus sambal, termasuk kemasan grosir | `/dashboard/menu/tambah` |
 | **Bahan penyebab** | Rincian modal per bahan, sumber harganya, dan bahan yang menggerus untung | `/dashboard/menu/[id]` |
 | **Harga jual per kota** | Bandingkan biaya dan saran harga berbasis PIHPS di kota pilihan | `/dashboard/menu/[id]` |
+| **Peta harga kompetitor** | Lihat harga pesan-antar per cabang, isi paket, tanggal pemeriksaan dan sumber menu. Cakupan awal meliputi ayam geprek dan nasi goreng di Semarang dan Bandung. | `/demo#peta-kompetitor` dan detail menu |
 | **Saran harga jual** | Harga jual baru yang disarankan, bisa dipakai dengan satu tombol | `/dashboard/menu/[id]` |
 | **Peringatan harian** | Paling banyak tiga peringatan sehari, hanya untuk menu yang perlu dilihat | `/dashboard` |
 | **Foto nota belanja** | AI membaca nota; pemilik memeriksa dulu sebelum harga disimpan | `/dashboard/belanja` |

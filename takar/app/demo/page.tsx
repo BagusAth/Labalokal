@@ -1,5 +1,6 @@
 "use client";
 
+import { PembandingLokal } from "@/components/menu/PembandingLokal";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import Link from "next/link";
 import { useState } from "react";
@@ -114,6 +115,7 @@ export default function Demo() {
           </div>
         </section>
       </div>
+      <div className="mt-5"><PembandingLokal key={city.name} kota={city.name} menu="Ayam geprek" /></div>
     </main>
   );
 }

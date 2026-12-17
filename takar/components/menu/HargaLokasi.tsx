@@ -1,3 +1,4 @@
+import { PembandingLokal } from "./PembandingLokal";
 import { HargaPesanAntar } from "./HargaPesanAntar";
 import { queryAppDb } from "@/lib/auth/context";
 import { hitungHargaLokasi, type HargaWilayah } from "@/lib/calculations/harga-lokasi";
@@ -64,6 +65,7 @@ export async function HargaLokasi({ menu, regionId, pilihan, komisi }: {
 
   const hasil = hitungHargaLokasi(bahan, harga, menu.fixedCosts.reduce((sum, row) => sum + row.amount, 0));
   return (
+    <>
     <section id="harga-lokal" aria-labelledby="judul-harga-lokal" className="scroll-mt-20 bg-white p-5 brutal-card sm:p-7">
       <h2 id="judul-harga-lokal" className="font-heading text-2xl font-extrabold">Harga jual per kota</h2>
       <form id="pilih-wilayah" action={`/dashboard/menu/${menu.id}#harga-lokal`} className="my-5 flex flex-wrap items-end gap-3">
@@ -90,7 +92,9 @@ export async function HargaLokasi({ menu, regionId, pilihan, komisi }: {
               "Tambahkan bahan pasar PIHPS ke resep agar harga bisa dibandingkan antarwilayah."}</p>
         )}
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-ink/70">Simulasi memakai harga bahan pasar dari 14 hari terakhir. Bahan pribadi dan biaya tambahan mengikuti catatan warungmu. Harga jual menu tetap sama sampai kamu mengubahnya.</p>
+      <p className="mt-3 text-xs leading-relaxed text-ink/70">Harga bahan pasar berasal dari <a className="font-semibold underline" href="https://www.bi.go.id/hargapangan/">PIHPS Bank Indonesia</a> selama 14 hari terakhir. Bahan pribadi dan biaya tambahan mengikuti catatan warungmu. Harga jual menu tetap sama sampai kamu mengubahnya.</p>
     </section>
+    <PembandingLokal key={kota.id} kota={kota.name} menu={menu.name} />
+    </>
   );
 }

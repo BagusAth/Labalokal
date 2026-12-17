@@ -132,3 +132,38 @@ main {
     scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom));
   }
 }
+
+.peta-harga {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  height: clamp(16rem, 34vw, 22rem);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: .65rem;
+  background: var(--cream);
+}
+.harga-pin {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  padding-inline: 4px;
+  border: 2px solid white;
+  border-radius: .6rem;
+  background: var(--brand-green);
+  color: white;
+  font: 700 12px/1 sans-serif;
+  box-shadow: 0 1px 4px #0006;
+}
+.harga-pin::after {
+  position: absolute;
+  top: 31px;
+  border: 6px solid transparent;
+  border-top-color: var(--brand-green);
+  content: "";
+}
+.harga-marker[aria-pressed="true"] .harga-pin {
+  background: var(--warning-yellow);
+  color: var(--ink);
+  border-color: var(--brand-green);
+}
