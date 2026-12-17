@@ -57,7 +57,7 @@ export default function PetaHarga({ daftar, dipilih, pilih }: Props) {
       marker.getElement()?.setAttribute("aria-pressed", String(aktif));
       marker.setZIndexOffset(aktif ? 1000 : 0);
     }
-    if (item) peta.current?.panTo(item.titik, { animate: false });
+    if (item) peta.current?.panInside(item.titik, { paddingTopLeft: [46, 44], paddingBottomRight: [46, 12], animate: false });
   }, [dipilih, daftar]);
 
   return <>
