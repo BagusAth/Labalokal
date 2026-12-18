@@ -1,12 +1,12 @@
 export const JUMLAH_LANGKAH_PANDUAN = 4;
 export const TAHAP_PANDUAN_SELESAI = 5;
 
-const RUTE_PANDUAN: Record<number, string> = {
-  1: "/dashboard/pengaturan?tur=1",
-  2: "/dashboard/menu/tambah?tur=2",
-  3: "/dashboard/belanja?tur=3",
-  4: "/dashboard?tur=4",
-};
+export const tahapPanduan = [
+  { path: "/dashboard/pengaturan", singkat: "Warung", judul: "Atur lokasi warung", petunjuk: "Isi nama warung dan pilih kota tempat kamu belanja bahan. Simpan untuk mulai membuat resep." },
+  { path: "/dashboard/menu/tambah", singkat: "Resep", judul: "Hitung modal menu pertama", petunjuk: "Pilih satu menu yang sering terjual. Isi harga jual, jumlah porsi sekali masak, lalu tambahkan bahan dan takarannya." },
+  { path: "/dashboard/belanja", singkat: "Belanja", judul: "Catat harga belanja", petunjuk: "Unggah nota atau isi satu bahan secara manual. Kalau belum punya nota, langkah ini bisa dilewati." },
+  { path: "/dashboard", singkat: "Ringkasan", judul: "Lihat hasil pertamamu", petunjuk: "Lihat modal dan untung per porsi di daftar menu. Buka salah satu menu untuk membandingkan harga jual dengan warung lain." },
+] as const;
 
 export function langkahPanduanValid(value: unknown): number | null {
   const step = typeof value === "number" ? value : Number(value);
@@ -49,5 +49,5 @@ export function tujuanPanduan(input: {
   const langkah = langkahAktifPanduan(input);
   return langkah === TAHAP_PANDUAN_SELESAI
     ? "/dashboard"
-    : RUTE_PANDUAN[langkah] ?? RUTE_PANDUAN[1];
+    : tahapPanduan[langkah - 1].path + "?tur=" + langkah;
 }

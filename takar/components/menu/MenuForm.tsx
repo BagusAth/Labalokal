@@ -242,7 +242,8 @@ export function MenuForm({
         return;
       }
       setSaved(true);
-      if (turAktif) await simpanTahapPanduan(3);
+      // A saved recipe also records this milestone when the guide resumes.
+      if (turAktif) await simpanTahapPanduan(3).catch(() => undefined);
       router.push(turAktif ? "/dashboard/belanja?tur=3" : "/dashboard/menu");
       router.refresh();
     } catch {

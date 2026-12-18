@@ -115,7 +115,7 @@ export default function Demo() {
           </div>
         </section>
       </div>
-      <div className="mt-5"><PembandingLokal key={city.name} kota={city.name} menu="Ayam geprek" /></div>
+      <div className="mt-5"><PembandingLokal key={city.name} kota={city.name} menu="Ayam geprek" hargaAntar={delivery ? suggested : undefined} /></div>
     </main>
   );
 }
