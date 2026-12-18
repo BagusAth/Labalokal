@@ -1,5 +1,6 @@
 "use client";
 
+import { AnalisisKompetitor } from "./AnalisisKompetitor";
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { cariKelompokMenu, daftarPembanding, kelompokMenu, tanggalCekDaftar, type KelompokMenu } from "@/lib/data/harga-pembanding";
@@ -10,7 +11,7 @@ const PetaHarga = dynamic(() => import("./PetaHarga"), {
   ssr: false, loading: () => <div className="peta-harga grid place-items-center text-sm">Memuat peta…</div>,
 });
 
-export function PembandingLokal({ kota, menu }: { kota: string; menu: string }) {
+export function PembandingLokal({ kota, menu, hargaAntar }: { kota: string; menu: string; hargaAntar?: number }) {
   const namaKota = kota.replace(/^Kota\s+/i, "").trim();
   const [kelompok, setKelompok] = useState<KelompokMenu | null>(() => cariKelompokMenu(menu));
   const [dipilih, pilih] = useState<string | null>(null);
@@ -53,6 +54,9 @@ export function PembandingLokal({ kota, menu }: { kota: string; menu: string }) 
           </ul>
         </div>
         <p className="mt-3 text-xs leading-relaxed text-ink/70">Daftar menu diperiksa {tanggalIndonesia(tanggalCekDaftar)}. Harga di aplikasi dapat berubah karena promo. Isi paket bisa berbeda.</p>
+        {kelompok && <AnalisisKompetitor key={namaKota + kelompok} kota={namaKota} kelompok={kelompok}
+          nama={cariKelompokMenu(menu) === kelompok ? menu : kelompok}
+          hargaAwal={cariKelompokMenu(menu) === kelompok ? hargaAntar : undefined} />}
       </> : <p className="my-4 text-sm">Belum ada harga pembanding untuk {menu} di {kota}.</p>}
       <a href={`https://www.google.com/maps/search/?${pencarian}`} className="mt-3 inline-block text-sm font-semibold text-accent-green underline">Cari warung lain di Google Maps</a>
     </section>

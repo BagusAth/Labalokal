@@ -1,3 +1,4 @@
+import { tahapPanduan } from "@/lib/onboarding";
 import { Store, ReceiptText } from "lucide-react";
 import { RingkasanKas } from "@/components/kas/RingkasanKas";
 import Link from "next/link";
@@ -9,7 +10,7 @@ import type { AlertTampil } from "@/lib/services/alerts";
 import { tanggalIndonesia } from "@/lib/tanggal";
 
 interface DashboardHomeProps {
-  guideAvailable: boolean;
+  guideStep: number | null;
   businessName: string;
   regionName: string;
   menus: Menu[];
@@ -18,7 +19,7 @@ interface DashboardHomeProps {
 }
 
 export function DashboardHome({
-  guideAvailable,
+  guideStep,
   businessName,
   regionName,
   menus,
@@ -49,7 +50,6 @@ export function DashboardHome({
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          {guideAvailable && <Link href="/dashboard/panduan" className="action-secondary">Panduan awal</Link>}
           <Link href="/dashboard/etalase" className="action-secondary">
             <Store size={16} aria-hidden="true" />
             Kelola etalase
@@ -63,6 +63,13 @@ export function DashboardHome({
           </Link>
         </div>
       </header>
+      {guideStep && <section aria-labelledby="lanjut-panduan" className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-accent-green/30 bg-brand-tint p-5">
+        <div>
+          <p className="text-sm font-semibold text-brand-green">Panduan awal · Langkah {guideStep} dari {tahapPanduan.length}</p>
+          <h2 id="lanjut-panduan" className="mt-1 font-heading text-xl font-bold">{tahapPanduan[guideStep - 1].judul}</h2>
+        </div>
+        <Link href="/dashboard/panduan" className="action-primary">{guideStep === 1 ? "Mulai panduan" : "Lanjutkan panduan"}</Link>
+      </section>}
       <RingkasanKas showLink />
       <section
         data-tour="dashboard-summary"

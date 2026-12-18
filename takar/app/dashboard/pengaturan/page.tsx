@@ -17,16 +17,15 @@ export default function SettingsPage() {
   const searchParams = useSearchParams();
   const turAktif = searchParams.get("tur") === "1";
 
-  const [name, setName] = useState("Warung Bu Sri");
-  const [regionId, setRegionId] = useState(1);
-  const [regions, setRegions] = useState<RegionOption[]>([
-    { id: 1, name: "Kota Semarang", province_name: "Jawa Tengah" },
-  ]);
-  const [lastSyncText, setLastSyncText] = useState("Hari ini");
+  const [name, setName] = useState("");
+  const [regionId, setRegionId] = useState<number | "">("");
+  const [regions, setRegions] = useState<RegionOption[]>([]);
+  const [lastSyncText, setLastSyncText] = useState("Belum ada sinkronisasi");
   const [latestPriceText, setLatestPriceText] = useState("belum masuk");
   const [priceStale, setPriceStale] = useState(true);
 
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -35,40 +34,40 @@ export default function SettingsPage() {
     fetch("/api/business")
       .then((r) => r.json())
       .then((data) => {
-        if (data.status === "ok" && data.profile) {
-          setName(data.profile.name || "Warung Bu Sri");
-          if (data.profile.region_id) setRegionId(data.profile.region_id);
-          if (data.available_regions) setRegions(data.available_regions);
+        if (data.status !== "ok" || !data.profile) throw new Error();
+        setName(data.profile.name || "");
+        const options: RegionOption[] = data.available_regions ?? [];
+        setRegions(options);
+        setRegionId(options.some((r) => r.id === data.profile.region_id) ? data.profile.region_id : "");
 
-          if (data.profile.last_ingest_time) {
-            try {
-              const d = new Date(data.profile.last_ingest_time);
-              const tanggal = d.toLocaleDateString("id-ID", {
-                timeZone: "Asia/Jakarta",
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-              });
-              const jam = d.toLocaleTimeString("id-ID", {
-                timeZone: "Asia/Jakarta",
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: false,
-              });
-              setLastSyncText(`${tanggal}, ${jam} WIB`);
-            } catch {
-              // fallback
-            }
-          }
-
-          const latestPriceIso = keIsoTanggal(data.profile.latest_price_date);
-          if (latestPriceIso) {
-            setLatestPriceText(tanggalIndonesia(latestPriceIso));
-            setPriceStale(hargaPasarPerluDiperbarui(latestPriceIso, data.profile.last_ingest_time));
+        if (data.profile.last_ingest_time) {
+          try {
+            const d = new Date(data.profile.last_ingest_time);
+            const tanggal = d.toLocaleDateString("id-ID", {
+              timeZone: "Asia/Jakarta",
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            });
+            const jam = d.toLocaleTimeString("id-ID", {
+              timeZone: "Asia/Jakarta",
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false,
+            });
+            setLastSyncText(`${tanggal}, ${jam} WIB`);
+          } catch {
+            // fallback
           }
         }
+
+        const latestPriceIso = keIsoTanggal(data.profile.latest_price_date);
+        if (latestPriceIso) {
+          setLatestPriceText(tanggalIndonesia(latestPriceIso));
+          setPriceStale(hargaPasarPerluDiperbarui(latestPriceIso, data.profile.last_ingest_time));
+        }
       })
-      .catch(console.error)
+      .catch(() => setLoadFailed(true))
       .finally(() => setLoading(false));
   }, []);
 
@@ -123,6 +122,11 @@ export default function SettingsPage() {
 
       {loading ? (
         <div className="py-12 font-mono text-center">Menyiapkan pengaturan warung...</div>
+      ) : loadFailed ? (
+        <div className="mt-4" role="alert">
+          <p>Pengaturan warung belum termuat.</p>
+          <button type="button" onClick={() => window.location.reload()} className="action-secondary mt-3">Muat ulang</button>
+        </div>
       ) : (
         <form onSubmit={handleSave} className="mt-6 max-w-2xl space-y-6">
           <label className="block font-heading text-sm font-bold">
@@ -140,11 +144,13 @@ export default function SettingsPage() {
             <label className="font-heading text-sm font-bold">
               Kota / Kabupaten untuk Harga Pasar
               <select
+                required
                 data-tour="settings-region"
                 value={regionId}
                 onChange={(e) => setRegionId(Number(e.target.value))}
                 className="mt-1 w-full bg-cream p-3 font-mono brutal-border-2"
               >
+                <option value="" disabled>Pilih kota atau kabupaten</option>
                 {Object.entries(
                   regions.reduce<Record<string, RegionOption[]>>((acc, r) => {
                     const prov = r.province_name || "Wilayah Lainnya";
